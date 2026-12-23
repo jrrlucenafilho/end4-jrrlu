@@ -98,6 +98,10 @@ DashboardCard {
             onMoved: {
                 if (root.control) root.control.set(value);
             }
+            onPressedChanged: {
+                if (!pressed && root.control && typeof root.control.commit === "function")
+                    root.control.commit();
+            }
         }
     }
 }

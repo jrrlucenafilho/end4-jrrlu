@@ -260,7 +260,7 @@ QtObject {
         "display:Mirror": { type: "toggle", get: () => displayIsMirroring(), set: v => displaySetMirroring(v), get enabled() { return Array.from(DisplaysState.monitors ?? []).filter(m => !m.disabled).length > 1; } },
         "display:Resolution": { type: "combo", get: () => DisplaysState.monitor?.currentMode ?? "", set: v => { const parts = String(v).match(/(\d+)x(\d+)@([\d.]+)Hz/); if (!parts) return; displayUpdate({ currentMode: v, width: parseInt(parts[1]), height: parseInt(parts[2]), refreshRate: parseFloat(parts[3]) }); }, get options() { return (DisplaysState.monitor?.availableModes ?? []).map(mode => ({ displayName: mode, value: mode })); } },
         "display:Orientation": { type: "select", get: () => DisplaysState.monitor?.transform ?? 0, set: v => displayUpdate({ transform: v }), options: [{ displayName: Translation.tr("Normal"), icon: "screen_rotation_alt", value: 0 }, { displayName: "90°", icon: "rotate_90_degrees_cw", value: 1 }, { displayName: "180°", icon: "screen_rotation", value: 2 }, { displayName: "270°", icon: "rotate_90_degrees_ccw", value: 3 }] },
-        "display:Scale": { type: "spin", get: () => Math.round((DisplaysState.monitor?.scale ?? 1.0) * 100), set: v => displayUpdate({ scale: v / 100.0 }), from: 50, to: 300, stepSize: 25 },
+        "display:Scale": { type: "slider", get: () => Math.round((DisplaysState.monitor?.scale ?? 1.0) * 100), set: v => { if (DisplaysState.monitorCount === 0) return; DisplaysState.updateMonitor(DisplaysState.selectedIndex, { scale: v / 100.0 }); DisplaysState.applyMonitors(Array.from(DisplaysState.monitors)); }, commit: () => { if (DisplaysState.monitorCount === 0) return; DisplaysState.save(DisplaysState.selectedIndex); }, from: 50, to: 300, stepSize: 1 },
         "display:Position X": { type: "spin", get: () => DisplaysState.monitor?.x ?? 0, set: v => displayUpdate({ x: v }), from: 0, to: 7680, stepSize: 1 },
         "display:Position Y": { type: "spin", get: () => DisplaysState.monitor?.y ?? 0, set: v => displayUpdate({ y: v }), from: 0, to: 4320, stepSize: 1 },
         "display:Bit depth": { type: "select", get: () => DisplaysState.monitor?.bitdepth ?? (DisplaysState.monitor?.maxBpc ?? 8), set: v => displayUpdate({ bitdepth: v }, true), get enabled() { return DisplaysState.monitor?.hdrSupported !== false; }, get options() { const maxBpc = DisplaysState.monitor?.maxBpc ?? 8; return [{ displayName: "8-bit", icon: "filter_8", value: 8 }, { displayName: "10-bit", icon: "palette", value: 10 }, { displayName: "12-bit", icon: "hdr_on", value: 12 }].filter(o => o.value <= maxBpc); } },
@@ -725,9 +725,9 @@ QtObject {
                 { type: "toggle", key: "display:Mirror", title: Translation.tr("Mirror displays"), icon: "flip", kw: "displays monitor mirror duplicate clone secondary main" },
                 { type: "combo", key: "display:Resolution", title: Translation.tr("Resolution & Refresh Rate"), icon: "aspect_ratio", kw: "displays monitor resolution refresh rate mode" },
                 { type: "select", key: "display:Orientation", title: Translation.tr("Orientation"), icon: "mobile_rotate", kw: "displays monitor rotate orientation" },
-                { type: "spin", key: "display:Scale", title: Translation.tr("Scale"), icon: "zoom_in", kw: "displays monitor scale zoom" },
+                { type: "spin", key: "display:Position Y", title: Translation.tr("Position Y"), icon: "swap_vert", kw: "displays monitor position y" },
                 { type: "spin", key: "display:Position X", title: Translation.tr("Position X"), icon: "swap_horiz", kw: "displays monitor position x" },
-                { type: "spin", key: "display:Position Y", title: Translation.tr("Position Y"), icon: "swap_vert", kw: "displays monitor position y" }
+                { type: "slider", percent: false, key: "display:Scale", title: Translation.tr("Scale"), icon: "zoom_in", kw: "displays monitor scale zoom" }
             ]
         },
         {
