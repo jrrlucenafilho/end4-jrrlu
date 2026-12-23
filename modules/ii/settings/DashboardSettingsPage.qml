@@ -90,8 +90,7 @@ Item {
         if (type === "shape") return [2, 2];
         if (type === "barlayout") return [4, 3];
         if (type === "displays") return [4, 2];
-        if (type === "displaySettings") return [4, 3];
-        if (type === "displayHdr") return [4, 4];
+        if (type === "displayNotice") return [4, 1];
         if (type === "palette") return [4, 1];
         if (type === "iconpicker") return [2, 2];
         if (type === "toggle" || type === "spin") return [1, 1];
@@ -149,6 +148,7 @@ Item {
         if (e.when === "layoutmaster" && (WM.compositor !== "hyprland" || Config.options.hyprland.general.layout !== "master")) return false;
         if (e.when === "hyprbordercolor" && (WM.compositor !== "hyprland" || !Config.options.hyprland.general.borderColor.enable)) return false;
         if (e.when === "glass" && !Config.options.background.widgets.glass.enable) return false;
+        if (e.when === "displayHdrNotice" && (DisplaysState.monitorCount === 0 || (DisplaysState.monitor?.hdrSupported ?? null) === true)) return false;
         if (e.when === "football" && !Config.options.sidebar.football.enable) return false;
         if (e.when === "dockmagnify" && !Config.options.dock.magnify) return false;
         if (e.when === "dockhug" && Config.options.dock.style !== "hug") return false;
@@ -620,8 +620,7 @@ Item {
                             : modelData.type === "shape" ? shapeComponent
                             : modelData.type === "barlayout" ? barLayoutComponent
                             : modelData.type === "displays" ? displaysComponent
-                            : modelData.type === "displaySettings" ? displaySettingsComponent
-                            : modelData.type === "displayHdr" ? displayHdrComponent
+                            : modelData.type === "displayNotice" ? displayNoticeComponent
                             : modelData.type === "palette" ? paletteComponent
                             : modelData.type === "duration" ? durationComponent
                             : modelData.type === "iconpicker" ? iconPickerComponent
@@ -985,23 +984,8 @@ Item {
                         }
 
                         Component {
-                            id: displaySettingsComponent
-                            DashboardDisplaySettingsCard {
-                                anchors.fill: parent
-                                title: slot.modelData.title
-                                icon: slot.modelData.icon
-                                tileShape: slot.modelData.shape
-                                pager: root.pager
-                                staggerMs: root.staggerMs
-                                animIndex: slot.index % 6
-                                travelX: slot.modelData.travelX
-                                travelY: slot.modelData.travelY
-                            }
-                        }
-
-                        Component {
-                            id: displayHdrComponent
-                            DashboardDisplayHdrCard {
+                            id: displayNoticeComponent
+                            DashboardDisplayNoticeCard {
                                 anchors.fill: parent
                                 title: slot.modelData.title
                                 icon: slot.modelData.icon

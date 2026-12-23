@@ -17,12 +17,14 @@ DashboardCard {
     readonly property var control: override ?? SettingsQuickControls.controls[controlKey] ?? null
     readonly property var currentValue: control ? control.get() : null
 
+    enabled: root.control ? (root.control.enabled ?? true) : true
     tint: Appearance.colors.colTertiaryContainer
 
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 14
         spacing: 10
+        opacity: root.enabled ? 1 : 0.45
 
         RowLayout {
             Layout.fillWidth: true

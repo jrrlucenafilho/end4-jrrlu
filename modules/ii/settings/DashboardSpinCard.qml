@@ -16,6 +16,7 @@ DashboardCard {
     readonly property var control: override ?? SettingsQuickControls.controls[controlKey] ?? null
     readonly property real current: control ? control.get() : 0
 
+    enabled: root.control ? (root.control.enabled ?? true) : true
     tint: Appearance.colors.colPrimaryContainer
 
     function step(direction) {
@@ -29,6 +30,7 @@ DashboardCard {
         anchors.fill: parent
         anchors.margins: 14
         spacing: 0
+        opacity: root.enabled ? 1 : 0.45
 
         RowLayout {
             Layout.fillWidth: true
@@ -102,5 +104,6 @@ DashboardCard {
         font.pixelSize: 28
         font.weight: Font.Light
         color: Appearance.colors.colOnPrimaryContainer
+        opacity: root.enabled ? 1 : 0.45
     }
 }

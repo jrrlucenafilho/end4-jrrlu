@@ -31,6 +31,14 @@ QtObject {
         return Appearance.colors["col" + name.charAt(0).toUpperCase() + name.slice(1)] ?? Appearance.getColorFromName(name);
     }
 
+    function displayUpdate(changes, hdr = false) {
+        if (DisplaysState.monitorCount === 0) return;
+        const index = DisplaysState.selectedIndex;
+        DisplaysState.updateMonitor(index, changes);
+        if (hdr) DisplaysState.saveHdr(index);
+        else DisplaysState.applyAndSave(index);
+    }
+
     readonly property var glassDefaults: ({
         tintStrength: 0.3,
         rimWidth: 16,
@@ -220,6 +228,21 @@ QtObject {
         "general:Cursor size": { type: "spin", get: () => SystemAppearance.cursorSize, set: v => SystemAppearance.setCursor(SystemAppearance.cursorTheme, v), from: 16, to: 64, stepSize: 2 },
         "general:System font size": { type: "spin", get: () => SystemAppearance.fontSize, set: v => SystemAppearance.setFont("ui", SystemAppearance.fontFamily, v), from: 8, to: 20, stepSize: 1 },
         "general:Monospace font size": { type: "spin", get: () => SystemAppearance.monoSize, set: v => SystemAppearance.setFont("mono", SystemAppearance.monoFamily, v), from: 8, to: 20, stepSize: 1 },
+        "display:Enabled": { type: "toggle", get: () => !(DisplaysState.monitor?.disabled ?? false), set: v => displayUpdate({ disabled: !v }), get enabled() { return DisplaysState.monitorCount > 1; } },
+        "display:Resolution": { type: "combo", get: () => DisplaysState.monitor?.currentMode ?? "", set: v => { const parts = String(v).match(/(\d+)x(\d+)@([\d.]+)Hz/); if (!parts) return; displayUpdate({ currentMode: v, width: parseInt(parts[1]), height: parseInt(parts[2]), refreshRate: parseFloat(parts[3]) }); }, get options() { return (DisplaysState.monitor?.availableModes ?? []).map(mode => ({ displayName: mode, value: mode })); } },
+        "display:Orientation": { type: "select", get: () => DisplaysState.monitor?.transform ?? 0, set: v => displayUpdate({ transform: v }), options: [{ displayName: Translation.tr("Normal"), icon: "screen_rotation_alt", value: 0 }, { displayName: "90°", icon: "rotate_90_degrees_cw", value: 1 }, { displayName: "180°", icon: "screen_rotation", value: 2 }, { displayName: "270°", icon: "rotate_90_degrees_ccw", value: 3 }] },
+        "display:Scale": { type: "spin", get: () => Math.round((DisplaysState.monitor?.scale ?? 1.0) * 100), set: v => displayUpdate({ scale: v / 100.0 }), from: 50, to: 300, stepSize: 25 },
+        "display:Position X": { type: "spin", get: () => DisplaysState.monitor?.x ?? 0, set: v => displayUpdate({ x: v }), from: 0, to: 7680, stepSize: 1 },
+        "display:Position Y": { type: "spin", get: () => DisplaysState.monitor?.y ?? 0, set: v => displayUpdate({ y: v }), from: 0, to: 4320, stepSize: 1 },
+        "display:Bit depth": { type: "select", get: () => DisplaysState.monitor?.bitdepth ?? (DisplaysState.monitor?.maxBpc ?? 8), set: v => displayUpdate({ bitdepth: v }, true), get enabled() { return DisplaysState.monitor?.hdrSupported !== false; }, get options() { const maxBpc = DisplaysState.monitor?.maxBpc ?? 8; return [{ displayName: "8-bit", icon: "filter_8", value: 8 }, { displayName: "10-bit", icon: "palette", value: 10 }, { displayName: "12-bit", icon: "hdr_on", value: 12 }].filter(o => o.value <= maxBpc); } },
+        "display:Color management": { type: "combo", get: () => DisplaysState.monitor?.cm ?? "auto", set: v => displayUpdate({ cm: v }, true), get enabled() { return DisplaysState.monitor?.hdrSupported !== false; }, options: [{ displayName: Translation.tr("Auto"), value: "auto" }, { displayName: "sRGB", value: "srgb" }, { displayName: Translation.tr("Wide (P3)"), value: "wide" }, { displayName: "HDR", value: "hdr" }, { displayName: Translation.tr("HDR (EDID)"), value: "hdredid" }] },
+        "display:SDR brightness": { type: "spin", get: () => Math.round((DisplaysState.monitor?.sdrBrightness ?? 1.0) * 100), set: v => displayUpdate({ sdrBrightness: v / 100.0 }, true), from: 10, to: 300, stepSize: 5, get enabled() { return DisplaysState.monitor?.cm === "hdr" || DisplaysState.monitor?.cm === "hdredid"; } },
+        "display:SDR saturation": { type: "spin", get: () => Math.round((DisplaysState.monitor?.sdrSaturation ?? 1.0) * 100), set: v => displayUpdate({ sdrSaturation: v / 100.0 }, true), from: 10, to: 200, stepSize: 5, get enabled() { return DisplaysState.monitor?.cm === "hdr" || DisplaysState.monitor?.cm === "hdredid"; } },
+        "display:SDR min": { type: "spin", get: () => DisplaysState.monitor?.sdrMinLuminance ?? 0, set: v => displayUpdate({ sdrMinLuminance: v }, true), from: 0, to: 100, stepSize: 1, get enabled() { return DisplaysState.monitor?.cm === "hdr" || DisplaysState.monitor?.cm === "hdredid"; } },
+        "display:SDR max": { type: "spin", get: () => DisplaysState.monitor?.sdrMaxLuminance ?? 250, set: v => displayUpdate({ sdrMaxLuminance: v }, true), from: 50, to: 2000, stepSize: 10, get enabled() { return DisplaysState.monitor?.cm === "hdr" || DisplaysState.monitor?.cm === "hdredid"; } },
+        "display:HDR min": { type: "spin", get: () => DisplaysState.monitor?.minLuminance ?? 0, set: v => displayUpdate({ minLuminance: v }, true), from: 0, to: 100, stepSize: 1, get enabled() { return DisplaysState.monitor?.cm === "hdr" || DisplaysState.monitor?.cm === "hdredid"; } },
+        "display:HDR peak": { type: "spin", get: () => DisplaysState.monitor?.maxLuminance ?? 1000, set: v => displayUpdate({ maxLuminance: v }, true), from: 100, to: 10000, stepSize: 50, get enabled() { return DisplaysState.monitor?.cm === "hdr" || DisplaysState.monitor?.cm === "hdredid"; } },
+        "display:HDR max average": { type: "spin", get: () => DisplaysState.monitor?.maxAvgLuminance ?? 250, set: v => displayUpdate({ maxAvgLuminance: v }, true), from: 50, to: 5000, stepSize: 10, get enabled() { return DisplaysState.monitor?.cm === "hdr" || DisplaysState.monitor?.cm === "hdredid"; } },
         "general:Interface language": { type: "select", get: () => Config.options.language.ui, set: v => { Config.options.language.ui = v; }, get options() { return [{ displayName: Translation.tr("Auto (System)"), value: "auto" }].concat(Translation.allAvailableLanguages.map(lang => ({ displayName: lang, value: lang }))); } }
     })
 
@@ -669,8 +692,26 @@ QtObject {
         {
             page: Translation.tr("Hyprland"), title: Translation.tr("Displays"), icon: "monitor", when: "hyprland", cards: [
                 { type: "displays", key: "hyprland:Displays", title: Translation.tr("Displays"), icon: "monitor", kw: "displays monitors monitor layout position drag" },
-                { type: "displaySettings", key: "hyprland:Display settings", title: Translation.tr("Display settings"), icon: "tune", kw: "displays monitor enabled resolution refresh rate scale position rotate orientation" },
-                { type: "displayHdr", key: "hyprland:Display HDR", title: Translation.tr("HDR & Color Management"), icon: "hdr_on", kw: "displays monitor hdr color management bit depth sdr luminance" }
+                { type: "toggle", key: "display:Enabled", title: Translation.tr("Enabled"), icon: "tv_off", kw: "displays monitor enable disable" },
+                { type: "combo", key: "display:Resolution", title: Translation.tr("Resolution & Refresh Rate"), icon: "aspect_ratio", kw: "displays monitor resolution refresh rate mode" },
+                { type: "select", key: "display:Orientation", title: Translation.tr("Orientation"), icon: "mobile_rotate", kw: "displays monitor rotate orientation" },
+                { type: "spin", key: "display:Scale", title: Translation.tr("Scale"), icon: "zoom_in", kw: "displays monitor scale zoom" },
+                { type: "spin", key: "display:Position X", title: Translation.tr("Position X"), icon: "swap_horiz", kw: "displays monitor position x" },
+                { type: "spin", key: "display:Position Y", title: Translation.tr("Position Y"), icon: "swap_vert", kw: "displays monitor position y" }
+            ]
+        },
+        {
+            page: Translation.tr("Hyprland"), title: Translation.tr("HDR & Color Management"), icon: "hdr_on", when: "hyprland", cards: [
+                { type: "displayNotice", when: "displayHdrNotice", key: "hyprland:Display HDR notice", title: Translation.tr("HDR notice"), icon: "info", kw: "displays monitor hdr edid notice warning" },
+                { type: "select", key: "display:Bit depth", title: Translation.tr("Bit depth"), icon: "gradient", kw: "displays monitor hdr bit depth bpc" },
+                { type: "combo", key: "display:Color management", title: Translation.tr("Color management"), icon: "palette", kw: "displays monitor hdr color management srgb p3" },
+                { type: "spin", key: "display:SDR brightness", title: Translation.tr("SDR brightness"), icon: "brightness_6", kw: "displays monitor hdr sdr brightness" },
+                { type: "spin", key: "display:SDR saturation", title: Translation.tr("SDR saturation"), icon: "contrast", kw: "displays monitor hdr sdr saturation" },
+                { type: "spin", key: "display:SDR min", title: Translation.tr("SDR min (nits)"), icon: "wb_twilight", kw: "displays monitor hdr sdr min luminance" },
+                { type: "spin", key: "display:SDR max", title: Translation.tr("SDR max (nits)"), icon: "wb_sunny", kw: "displays monitor hdr sdr max luminance" },
+                { type: "spin", key: "display:HDR min", title: Translation.tr("HDR min (nits)"), icon: "nightlight", kw: "displays monitor hdr min luminance" },
+                { type: "spin", key: "display:HDR peak", title: Translation.tr("HDR peak (nits)"), icon: "hdr_strong", kw: "displays monitor hdr peak luminance" },
+                { type: "spin", key: "display:HDR max average", title: Translation.tr("HDR max average luminance (nits)"), icon: "hdr_weak", kw: "displays monitor hdr average luminance" }
             ]
         },
         {

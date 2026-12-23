@@ -21,6 +21,7 @@ DashboardCard {
     readonly property var control: override ?? SettingsQuickControls.controls[controlKey] ?? null
     readonly property bool checked: control ? !!control.get() : false
 
+    enabled: root.control ? (root.control.enabled ?? true) : true
     tint: checked ? Appearance.colors.colPrimaryContainer : Appearance.colors.colLayer1
 
     Behavior on tint {
@@ -31,6 +32,7 @@ DashboardCard {
         anchors.fill: parent
         anchors.margins: 14
         spacing: 0
+        opacity: root.enabled ? 1 : 0.45
 
         RowLayout {
             Layout.fillWidth: true
