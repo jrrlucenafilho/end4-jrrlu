@@ -966,7 +966,7 @@ AbstractBackgroundWidget {
 
             }
 
-            RowLayout {
+            Row {
                 anchors {
                     right: parent.right
                     bottom: parent.bottom
