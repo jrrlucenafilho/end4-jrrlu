@@ -18,11 +18,26 @@ DashboardCard {
     readonly property var currentValue: control ? control.get() : null
 
     readonly property var allOptions: control?.options ?? []
-    readonly property int columns: Math.max(1, Math.floor((width - 28 + 6) / 48))
-    readonly property int orphanCount: allOptions.length % columns <= 3 ? allOptions.length % columns : 0
-    readonly property real tileSize: (width - 28 - (columns - 1) * 6) / columns
-    readonly property var mainOptions: allOptions.slice(0, allOptions.length - orphanCount)
-    readonly property var headerOptions: allOptions.slice(allOptions.length - orphanCount)
+    readonly property real gridSpacing: 6
+
+    // Fit the shape grid into the card without leaving a large empty gap.
+    readonly property var gridMetrics: {
+        const availableWidth = Math.max(1, width - 28);
+        const availableHeight = Math.max(1, flick.height);
+        const count = Math.max(1, allOptions.length);
+        let best = { columns: 1, size: 0 };
+        for (let colCount = 1; colCount <= count; colCount++) {
+            const rows = Math.ceil(count / colCount);
+            const widthSize = (availableWidth - (colCount - 1) * gridSpacing) / colCount;
+            const heightSize = (availableHeight - (rows - 1) * gridSpacing) / rows;
+            const size = Math.min(widthSize, heightSize);
+            if (size > best.size)
+                best = { columns: colCount, size: size };
+        }
+        return best;
+    }
+    readonly property int columns: gridMetrics.columns
+    readonly property real tileSize: Math.max(12, gridMetrics.size)
 
     tint: Appearance.colors.colPrimaryContainer
 
@@ -101,36 +116,14 @@ DashboardCard {
 
             TouchpadScrollArea { flickable: flick }
 
-            Column {
+            Flow {
                 id: grid
                 width: flick.width
-                y: Math.max(0, flick.height - height)
-                spacing: 6
+                spacing: root.gridSpacing
 
-                Item {
-                    width: grid.width
-                    height: root.headerOptions.length > 0 ? root.tileSize : 0
-                    visible: height > 0
-
-                    Row {
-                        anchors.right: parent.right
-                        spacing: 6
-
-                        Repeater {
-                            model: root.headerOptions
-                            delegate: tileComponent
-                        }
-                    }
-                }
-
-                Flow {
-                    width: grid.width
-                    spacing: 6
-
-                    Repeater {
-                        model: root.mainOptions
-                        delegate: tileComponent
-                    }
+                Repeater {
+                    model: root.allOptions
+                    delegate: tileComponent
                 }
             }
         }
