@@ -806,7 +806,7 @@ Item {
                             width: Math.max(dotsUpdateButton.width, 210)
                             padding: 8
                             modal: false
-                            closePolicy: Popup.CloseOnPressOutside | Popup.CloseOnEscape
+                            closePolicy: Popup.CloseOnPressOutsideParent | Popup.CloseOnEscape
 
                             enter: Transition {
                                 NumberAnimation {
@@ -850,7 +850,7 @@ Item {
                                     colBackground: Qt.rgba(1, 1, 1, 0.12)
                                     colBackgroundHover: Qt.rgba(1, 1, 1, 0.22)
                                     colRipple: Qt.rgba(1, 1, 1, 0.3)
-                                    onClicked: {
+                                    downAction: () => {
                                         dotsUpdateMenu.close();
                                         DotsUpdater.runUpdateDots();
                                     }
@@ -863,7 +863,7 @@ Item {
                                             color: Appearance.colors.colOnTertiaryContainer
                                         }
                                         StyledText {
-                                            text: Translation.tr("Update end4-jrrlu")
+                                            text: Translation.tr("end4-jrrlu")
                                             font.weight: Font.Medium
                                             color: Appearance.colors.colOnTertiaryContainer
                                         }
@@ -878,7 +878,7 @@ Item {
                                     colBackground: Qt.rgba(1, 1, 1, 0.12)
                                     colBackgroundHover: Qt.rgba(1, 1, 1, 0.22)
                                     colRipple: Qt.rgba(1, 1, 1, 0.3)
-                                    onClicked: {
+                                    downAction: () => {
                                         dotsUpdateMenu.close();
                                         DotsUpdater.runUpdateBaseEnd4();
                                     }
@@ -891,7 +891,7 @@ Item {
                                             color: Appearance.colors.colOnTertiaryContainer
                                         }
                                         StyledText {
-                                            text: Translation.tr("Update base end4")
+                                            text: Translation.tr("base end4")
                                             font.weight: Font.Medium
                                             color: Appearance.colors.colOnTertiaryContainer
                                         }
