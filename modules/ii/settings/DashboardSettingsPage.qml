@@ -89,7 +89,6 @@ Item {
         if (type === "widgets") return [4, 3];
         if (type === "shape") return [2, 2];
         if (type === "barlayout") return [4, 3];
-        if (type === "screens") return [4, 1];
         if (type === "palette") return [4, 1];
         if (type === "iconpicker") return [2, 2];
         if (type === "toggle" || type === "spin") return [1, 1];
@@ -143,7 +142,6 @@ Item {
     function isVisibleEntry(e) {
         if (e.when === "material" && ColorSchemes.current !== "") return false;
         if (e.when === "hyprland" && WM.compositor !== "hyprland") return false;
-        if (e.when === "multimonitor" && Hyprland.monitors.values.length <= 1) return false;
         if (e.when === "layoutdwindle" && (WM.compositor !== "hyprland" || Config.options.hyprland.general.layout !== "dwindle")) return false;
         if (e.when === "layoutmaster" && (WM.compositor !== "hyprland" || Config.options.hyprland.general.layout !== "master")) return false;
         if (e.when === "hyprbordercolor" && (WM.compositor !== "hyprland" || !Config.options.hyprland.general.borderColor.enable)) return false;
@@ -618,7 +616,6 @@ Item {
                             : modelData.type === "swatch" ? swatchComponent
                             : modelData.type === "shape" ? shapeComponent
                             : modelData.type === "barlayout" ? barLayoutComponent
-                            : modelData.type === "screens" ? screensComponent
                             : modelData.type === "palette" ? paletteComponent
                             : modelData.type === "duration" ? durationComponent
                             : modelData.type === "iconpicker" ? iconPickerComponent
@@ -954,21 +951,6 @@ Item {
                         Component {
                             id: barLayoutComponent
                             DashboardBarLayoutCard {
-                                anchors.fill: parent
-                                title: slot.modelData.title
-                                icon: slot.modelData.icon
-                                tileShape: slot.modelData.shape
-                                pager: root.pager
-                                staggerMs: root.staggerMs
-                                animIndex: slot.index % 6
-                                travelX: slot.modelData.travelX
-                                travelY: slot.modelData.travelY
-                            }
-                        }
-
-                        Component {
-                            id: screensComponent
-                            DashboardScreensCard {
                                 anchors.fill: parent
                                 title: slot.modelData.title
                                 icon: slot.modelData.icon
