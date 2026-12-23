@@ -763,7 +763,7 @@ QtObject {
                 { type: "select", key: "display:Orientation", title: Translation.tr("Orientation"), icon: "mobile_rotate", kw: "displays monitor rotate orientation" },
                 { type: "spin", key: "display:Position Y", title: Translation.tr("Position Y"), icon: "swap_vert", kw: "displays monitor position y" },
                 { type: "spin", key: "display:Position X", title: Translation.tr("Position X"), icon: "swap_horiz", kw: "displays monitor position x" },
-                { type: "slider", percent: false, revertLabel: true, key: "display:Scale", title: Translation.tr("Scale"), icon: "zoom_in", kw: "displays monitor scale zoom" }
+                { type: "slider", percent: false, key: "display:Scale", title: Translation.tr("Scale"), icon: "zoom_in", kw: "displays monitor scale zoom" }
             ]
         },
         {

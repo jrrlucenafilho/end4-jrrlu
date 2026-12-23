@@ -776,7 +776,6 @@ Item {
                                 icon: slot.modelData.icon
                                 tileShape: slot.modelData.shape
                                 showPercent: slot.modelData.percent !== false
-                                showRevertLabel: slot.modelData.revertLabel ?? false
                                 pager: root.pager
                                 staggerMs: root.staggerMs
                                 animIndex: slot.index % 6
