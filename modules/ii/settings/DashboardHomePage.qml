@@ -784,7 +784,7 @@ Item {
                                     spacing: 6
                                     Item { Layout.fillWidth: true }
                                     MaterialSymbol {
-                                        text: "deployed_code_update"
+                                        text: dotsUpdateMenu.opened ? "expand_less" : "deployed_code_update"
                                         iconSize: 18
                                         color: Appearance.colors.colOnTertiaryContainer
                                     }
@@ -835,69 +835,67 @@ Item {
                                 Rectangle {
                                     id: dotsMenuBg
                                     anchors.fill: parent
-                                    radius: Appearance.rounding.normal
-                                    color: Appearance.m3colors.m3surfaceContainerHigh
-                                    border.width: 1
-                                    border.color: Appearance.colors.colLayer0Border
+                                    radius: dotsUpdateButton.buttonRadius + 8
+                                    color: Appearance.colors.colTertiaryContainer
                                 }
                             }
 
                             contentItem: ColumnLayout {
-                                spacing: 2
+                                spacing: 6
 
                                 RippleButton {
                                     Layout.fillWidth: true
-                                    implicitHeight: 40
-                                    buttonRadius: Appearance.rounding.small
-                                    colBackground: "transparent"
-                                    colBackgroundHover: Appearance.colors.colLayer2Hover
-                                    colRipple: Appearance.colors.colLayer2Active
-                                    horizontalPadding: 12
+                                    implicitHeight: 38
+                                    buttonRadius: 19
+                                    colBackground: Qt.rgba(1, 1, 1, 0.12)
+                                    colBackgroundHover: Qt.rgba(1, 1, 1, 0.22)
+                                    colRipple: Qt.rgba(1, 1, 1, 0.3)
                                     onClicked: {
                                         dotsUpdateMenu.close();
                                         DotsUpdater.runUpdateDots();
                                     }
                                     contentItem: RowLayout {
-                                        spacing: 10
+                                        spacing: 6
+                                        Item { Layout.fillWidth: true }
                                         MaterialSymbol {
                                             text: "deployed_code_update"
-                                            iconSize: Appearance.font.pixelSize.normal
-                                            color: Appearance.colors.colOnLayer0
+                                            iconSize: 18
+                                            color: Appearance.colors.colOnTertiaryContainer
                                         }
                                         StyledText {
-                                            Layout.fillWidth: true
                                             text: Translation.tr("Update end4-jrrlu")
-                                            color: Appearance.colors.colOnLayer0
-                                            font.pixelSize: Appearance.font.pixelSize.small
+                                            font.weight: Font.Medium
+                                            color: Appearance.colors.colOnTertiaryContainer
                                         }
+                                        Item { Layout.fillWidth: true }
                                     }
                                 }
 
                                 RippleButton {
                                     Layout.fillWidth: true
-                                    implicitHeight: 40
-                                    buttonRadius: Appearance.rounding.small
-                                    colBackground: "transparent"
-                                    colBackgroundHover: Appearance.colors.colLayer2Hover
-                                    colRipple: Appearance.colors.colLayer2Active
-                                    horizontalPadding: 12
+                                    implicitHeight: 38
+                                    buttonRadius: 19
+                                    colBackground: Qt.rgba(1, 1, 1, 0.12)
+                                    colBackgroundHover: Qt.rgba(1, 1, 1, 0.22)
+                                    colRipple: Qt.rgba(1, 1, 1, 0.3)
                                     onClicked: {
                                         dotsUpdateMenu.close();
                                         DotsUpdater.runUpdateBaseEnd4();
                                     }
                                     contentItem: RowLayout {
-                                        spacing: 10
+                                        spacing: 6
+                                        Item { Layout.fillWidth: true }
                                         MaterialSymbol {
-                                            text: "update"
-                                            iconSize: Appearance.font.pixelSize.normal
-                                            color: Appearance.colors.colOnLayer0
+                                            text: "deployed_code_update"
+                                            iconSize: 18
+                                            color: Appearance.colors.colOnTertiaryContainer
                                         }
                                         StyledText {
-                                            Layout.fillWidth: true
                                             text: Translation.tr("Update base end4")
-                                            color: Appearance.colors.colOnLayer0
-                                            font.pixelSize: Appearance.font.pixelSize.small
+                                            font.weight: Font.Medium
+                                            color: Appearance.colors.colOnTertiaryContainer
                                         }
+                                        Item { Layout.fillWidth: true }
                                     }
                                 }
                             }
