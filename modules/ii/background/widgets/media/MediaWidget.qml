@@ -966,74 +966,64 @@ AbstractBackgroundWidget {
 
             }
 
-            Rectangle {
-                id: materialControlsPill
+            RowLayout {
                 anchors {
                     right: parent.right
                     bottom: parent.bottom
                     rightMargin: 2 * root.materialControlScale
                     bottomMargin: -2 * root.materialControlScale
                 }
-                width: materialControlsRow.implicitWidth + 10 * root.materialControlScale
-                height: materialControlsRow.implicitHeight + 8 * root.materialControlScale
-                radius: height / 2
-                color: Appearance.colors.colPrimaryContainer
+                spacing: 4 * root.materialControlScale
                 visible: MprisController.activePlayer !== null
 
-                RowLayout {
-                    id: materialControlsRow
-                    anchors.centerIn: parent
-                    spacing: 4 * root.materialControlScale
+                MaterialShapeWrappedMaterialSymbol {
+                    Layout.alignment: Qt.AlignBottom
+                    shape: MaterialShape.Shape.Cookie7Sided
+                    color: Appearance.colors.colSecondaryContainer
+                    colSymbol: Appearance.colors.colOnSecondaryContainer
+                    text: "skip_previous"
+                    iconSize: 14 * root.materialControlScale
+                    fill: 1
+                    padding: 7 * root.materialControlScale
 
-                    MaterialShapeWrappedMaterialSymbol {
-                        Layout.alignment: Qt.AlignBottom
-                        shape: MaterialShape.Shape.Cookie7Sided
-                        color: Appearance.colors.colSecondaryContainer
-                        colSymbol: Appearance.colors.colOnSecondaryContainer
-                        text: "skip_previous"
-                        iconSize: 14 * root.materialControlScale
-                        fill: 1
-                        padding: 7 * root.materialControlScale
-
-                        MouseArea {
-                            anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: root.currentPlayer?.previous()
-                        }
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.currentPlayer?.previous()
                     }
+                }
 
-                    MaterialShapeWrappedMaterialSymbol {
-                        Layout.alignment: Qt.AlignBottom
-                        shape: MaterialShape.Shape.Cookie12Sided
-                        color: Appearance.colors.colPrimary
-                        colSymbol: Appearance.colors.colOnPrimary
-                        text: root.currentPlayer?.isPlaying ? "pause" : "play_arrow"
-                        iconSize: 18 * root.materialControlScale
-                        fill: 1
-                        padding: 8 * root.materialControlScale
+                MaterialShapeWrappedMaterialSymbol {
+                    Layout.alignment: Qt.AlignBottom
+                    shape: MaterialShape.Shape.Cookie12Sided
+                    color: Appearance.colors.colPrimary
+                    colSymbol: Appearance.colors.colOnPrimary
+                    text: root.currentPlayer?.isPlaying ? "pause" : "play_arrow"
+                    iconSize: 18 * root.materialControlScale
+                    fill: 1
+                    padding: 8 * root.materialControlScale
 
-                        MouseArea {
-                            anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: root.currentPlayer?.togglePlaying()
-                        }
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.currentPlayer?.togglePlaying()
                     }
+                }
 
-                    MaterialShapeWrappedMaterialSymbol {
-                        Layout.alignment: Qt.AlignBottom
-                        shape: MaterialShape.Shape.Cookie7Sided
-                        color: Appearance.colors.colSecondaryContainer
-                        colSymbol: Appearance.colors.colOnSecondaryContainer
-                        text: "skip_next"
-                        iconSize: 14 * root.materialControlScale
-                        fill: 1
-                        padding: 7 * root.materialControlScale
+                MaterialShapeWrappedMaterialSymbol {
+                    Layout.alignment: Qt.AlignBottom
+                    shape: MaterialShape.Shape.Cookie7Sided
+                    color: Appearance.colors.colSecondaryContainer
+                    colSymbol: Appearance.colors.colOnSecondaryContainer
+                    text: "skip_next"
+                    iconSize: 14 * root.materialControlScale
+                    fill: 1
+                    padding: 7 * root.materialControlScale
 
-                        MouseArea {
-                            anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: root.currentPlayer?.next()
-                        }
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.currentPlayer?.next()
                     }
                 }
             }
