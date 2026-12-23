@@ -806,23 +806,22 @@ Item {
                             width: dotsUpdateButton.width
                             padding: 8
                             modal: false
-                            transformOrigin: Item.Top
                             closePolicy: Popup.CloseOnPressOutsideParent | Popup.CloseOnEscape
 
                             enter: Transition {
                                 ParallelAnimation {
-                                    SpringAnimation {
-                                        property: "scale"
-                                        from: 0.25
-                                        to: 1
-                                        spring: 2.6
-                                        damping: 0.32
+                                    NumberAnimation {
+                                        property: "y"
+                                        from: dotsUpdateButton.height - 8
+                                        to: dotsUpdateButton.height + 6
+                                        duration: 200
+                                        easing.type: Easing.OutCubic
                                     }
                                     NumberAnimation {
                                         property: "opacity"
                                         from: 0
                                         to: 1
-                                        duration: 220
+                                        duration: 160
                                         easing.type: Easing.OutQuad
                                     }
                                 }
@@ -831,15 +830,17 @@ Item {
                             exit: Transition {
                                 ParallelAnimation {
                                     NumberAnimation {
-                                        property: "scale"
-                                        to: 0.25
-                                        duration: 260
-                                        easing.type: Easing.InBack
+                                        property: "y"
+                                        from: dotsUpdateButton.height + 6
+                                        to: dotsUpdateButton.height - 8
+                                        duration: 160
+                                        easing.type: Easing.InCubic
                                     }
                                     NumberAnimation {
                                         property: "opacity"
+                                        from: 1
                                         to: 0
-                                        duration: 220
+                                        duration: 140
                                         easing.type: Easing.InQuad
                                     }
                                 }
