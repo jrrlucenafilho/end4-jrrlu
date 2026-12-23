@@ -66,6 +66,7 @@ AbstractBackgroundWidget {
         : root.cardHeight
 
     property real materialSize: root.configEntry.materialSize ?? root.cardHeight
+    readonly property real materialControlScale: Math.max(0.7, root.materialSize / root.cardHeight)
     property real widgetWidth: root.materialShape ? root.materialSize : root.baseWidgetWidth
     readonly property real widgetHeight: root.materialShape
         ? root.materialSize
@@ -969,10 +970,10 @@ AbstractBackgroundWidget {
                 anchors {
                     right: parent.right
                     bottom: parent.bottom
-                    rightMargin: 6
-                    bottomMargin: 6
+                    rightMargin: 6 * root.materialControlScale
+                    bottomMargin: 6 * root.materialControlScale
                 }
-                spacing: 4
+                spacing: 4 * root.materialControlScale
                 visible: MprisController.activePlayer !== null
 
                 MaterialShapeWrappedMaterialSymbol {
@@ -980,9 +981,9 @@ AbstractBackgroundWidget {
                     color: Appearance.colors.colSecondaryContainer
                     colSymbol: Appearance.colors.colOnSecondaryContainer
                     text: "skip_previous"
-                    iconSize: 14
+                    iconSize: 14 * root.materialControlScale
                     fill: 1
-                    padding: 7
+                    padding: 7 * root.materialControlScale
 
                     MouseArea {
                         anchors.fill: parent
@@ -996,9 +997,9 @@ AbstractBackgroundWidget {
                     color: Appearance.colors.colPrimary
                     colSymbol: Appearance.colors.colOnPrimary
                     text: root.currentPlayer?.isPlaying ? "pause" : "play_arrow"
-                    iconSize: 18
+                    iconSize: 18 * root.materialControlScale
                     fill: 1
-                    padding: 8
+                    padding: 8 * root.materialControlScale
 
                     MouseArea {
                         anchors.fill: parent
@@ -1012,9 +1013,9 @@ AbstractBackgroundWidget {
                     color: Appearance.colors.colSecondaryContainer
                     colSymbol: Appearance.colors.colOnSecondaryContainer
                     text: "skip_next"
-                    iconSize: 14
+                    iconSize: 14 * root.materialControlScale
                     fill: 1
-                    padding: 7
+                    padding: 7 * root.materialControlScale
 
                     MouseArea {
                         anchors.fill: parent
