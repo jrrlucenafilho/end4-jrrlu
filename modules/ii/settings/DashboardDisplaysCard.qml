@@ -15,7 +15,7 @@ DashboardCard {
 
     readonly property var monitor: monitorConfig.monitors[monitorCanvas.selectedIndex] ?? ({})
 
-    tint: Appearance.colors.colLayer1
+    tint: Appearance.colors.colSecondaryContainer
 
     MonitorConfigOption { id: monitorConfig }
 
@@ -46,12 +46,12 @@ DashboardCard {
                 text: `${root.monitor?.name ?? ""} · ${root.monitor?.description ?? ""}`
                 font.pixelSize: Appearance.font.pixelSize.normal
                 font.weight: Font.DemiBold
-                color: Appearance.colors.colOnLayer1
+                color: Appearance.colors.colOnSecondaryContainer
                 elide: Text.ElideRight
             }
 
             GroupedList {
-                bgcolor: Appearance.colors.colLayer2
+                bgcolor: Appearance.colors.colSecondaryContainerHover
 
                 ConfigSwitch {
                     buttonIcon: "tv_off"
@@ -146,7 +146,8 @@ DashboardCard {
                 text: Translation.tr("HDR & Color Management")
                 font.pixelSize: Appearance.font.pixelSize.small
                 font.weight: Font.DemiBold
-                color: Appearance.colors.colSubtext
+                color: Appearance.colors.colOnSecondaryContainer
+                opacity: 0.75
             }
 
             NoticeBox {
@@ -162,7 +163,7 @@ DashboardCard {
             }
 
             GroupedList {
-                bgcolor: Appearance.colors.colLayer2
+                bgcolor: Appearance.colors.colSecondaryContainerHover
 
                 ConfigSelectionArray {
                     text: Translation.tr("Bit depth")
