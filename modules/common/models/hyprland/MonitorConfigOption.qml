@@ -78,6 +78,10 @@ NestableObject {
             if (m.transform && m.transform !== 0) setPairs["transform"] = m.transform
             else resetKeys.push("transform")
         }
+        if (changedKeys.has("mirror")) {
+            if (m.mirror) setPairs["mirror"] = m.mirror
+            else resetKeys.push("mirror")
+        }
         if (changedKeys.has("bitdepth")) {
             if (m.bitdepth) setPairs["bitdepth"] = m.bitdepth
             else resetKeys.push("bitdepth")
@@ -163,6 +167,7 @@ NestableObject {
             `scale = ${m.scale}`
         ]
         if (m.transform && m.transform !== 0) fields.push(`transform = ${m.transform}`)
+        if (m.mirror) fields.push(`mirror = ${root._luaString(m.mirror)}`)
         return `hl.monitor({ ${fields.join(", ")} })`
     }
 
@@ -211,6 +216,7 @@ NestableObject {
                         scale:         m.scale,
                         transform:     m.transform ?? 0,
                         disabled:      m.disabled,
+                        mirror:        m.mirrorOf && m.mirrorOf !== "none" ? m.mirrorOf : "",
                         availableModes: m.availableModes,
                         currentMode:   `${m.width}x${m.height}@${m.refreshRate.toFixed(2)}Hz`,
                         cm:            m.colorManagementPreset ?? "auto",

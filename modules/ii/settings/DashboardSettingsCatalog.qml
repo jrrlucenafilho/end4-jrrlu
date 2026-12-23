@@ -39,6 +39,41 @@ QtObject {
         else DisplaysState.applyAndSave(index);
     }
 
+    function displayUpdate(changes, hdr = false) {
+        if (DisplaysState.monitorCount === 0) return;
+        const index = DisplaysState.selectedIndex;
+        DisplaysState.updateMonitor(index, changes);
+        if (hdr) DisplaysState.saveHdr(index);
+        else DisplaysState.applyAndSave(index);
+    }
+
+    function displayMainMonitor() {
+        const monitors = Array.from(DisplaysState.monitors ?? []);
+        return monitors.find(m => !m.disabled) ?? monitors[0] ?? null;
+    }
+
+    function displayIsMirroring() {
+        const main = displayMainMonitor();
+        if (!main) return false;
+        const others = Array.from(DisplaysState.monitors ?? []).filter(m => m !== main && !m.disabled);
+        return others.length > 0 && others.every(m => m.mirror === main.name);
+    }
+
+    function displaySetMirroring(enabled) {
+        const monitors = Array.from(DisplaysState.monitors ?? []);
+        const main = displayMainMonitor();
+        if (!main) return;
+        const changed = [];
+        monitors.forEach((m, i) => {
+            if (m === main || m.disabled) return;
+            DisplaysState.updateMonitor(i, { mirror: enabled ? main.name : "" });
+            changed.push(i);
+        });
+        if (changed.length === 0) return;
+        DisplaysState.applyMonitors(Array.from(DisplaysState.monitors));
+        DisplaysState.saveMany(changed);
+    }
+
     readonly property var glassDefaults: ({
         tintStrength: 0.3,
         rimWidth: 16,
@@ -229,6 +264,7 @@ QtObject {
         "general:System font size": { type: "spin", get: () => SystemAppearance.fontSize, set: v => SystemAppearance.setFont("ui", SystemAppearance.fontFamily, v), from: 8, to: 20, stepSize: 1 },
         "general:Monospace font size": { type: "spin", get: () => SystemAppearance.monoSize, set: v => SystemAppearance.setFont("mono", SystemAppearance.monoFamily, v), from: 8, to: 20, stepSize: 1 },
         "display:Enabled": { type: "toggle", get: () => !(DisplaysState.monitor?.disabled ?? false), set: v => displayUpdate({ disabled: !v }), get enabled() { return DisplaysState.monitorCount > 1; } },
+        "display:Mirror": { type: "toggle", get: () => displayIsMirroring(), set: v => displaySetMirroring(v), get enabled() { return Array.from(DisplaysState.monitors ?? []).filter(m => !m.disabled).length > 1; } },
         "display:Resolution": { type: "combo", get: () => DisplaysState.monitor?.currentMode ?? "", set: v => { const parts = String(v).match(/(\d+)x(\d+)@([\d.]+)Hz/); if (!parts) return; displayUpdate({ currentMode: v, width: parseInt(parts[1]), height: parseInt(parts[2]), refreshRate: parseFloat(parts[3]) }); }, get options() { return (DisplaysState.monitor?.availableModes ?? []).map(mode => ({ displayName: mode, value: mode })); } },
         "display:Orientation": { type: "select", get: () => DisplaysState.monitor?.transform ?? 0, set: v => displayUpdate({ transform: v }), options: [{ displayName: Translation.tr("Normal"), icon: "screen_rotation_alt", value: 0 }, { displayName: "90°", icon: "rotate_90_degrees_cw", value: 1 }, { displayName: "180°", icon: "screen_rotation", value: 2 }, { displayName: "270°", icon: "rotate_90_degrees_ccw", value: 3 }] },
         "display:Scale": { type: "spin", get: () => Math.round((DisplaysState.monitor?.scale ?? 1.0) * 100), set: v => displayUpdate({ scale: v / 100.0 }), from: 50, to: 300, stepSize: 25 },
@@ -693,6 +729,7 @@ QtObject {
             page: Translation.tr("Hyprland"), title: Translation.tr("Displays"), icon: "monitor", when: "hyprland", cards: [
                 { type: "displays", key: "hyprland:Displays", title: Translation.tr("Displays"), icon: "monitor", kw: "displays monitors monitor layout position drag" },
                 { type: "toggle", key: "display:Enabled", title: Translation.tr("Enabled"), icon: "tv_off", kw: "displays monitor enable disable" },
+                { type: "toggle", key: "display:Mirror", title: Translation.tr("Mirror displays"), icon: "flip", kw: "displays monitor mirror duplicate clone secondary main" },
                 { type: "combo", key: "display:Resolution", title: Translation.tr("Resolution & Refresh Rate"), icon: "aspect_ratio", kw: "displays monitor resolution refresh rate mode" },
                 { type: "select", key: "display:Orientation", title: Translation.tr("Orientation"), icon: "mobile_rotate", kw: "displays monitor rotate orientation" },
                 { type: "spin", key: "display:Scale", title: Translation.tr("Scale"), icon: "zoom_in", kw: "displays monitor scale zoom" },
