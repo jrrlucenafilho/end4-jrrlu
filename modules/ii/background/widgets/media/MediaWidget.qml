@@ -972,64 +972,63 @@ AbstractBackgroundWidget {
                     }
                 }
 
-                RowLayout {
-                    anchors {
-                        bottom: parent.bottom
-                        horizontalCenter: parent.horizontalCenter
-                        bottomMargin: 10
+            }
+
+            RowLayout {
+                anchors {
+                    right: parent.right
+                    bottom: parent.bottom
+                    rightMargin: 6
+                    bottomMargin: 6
+                }
+                spacing: 4
+                visible: MprisController.activePlayer !== null
+
+                MaterialShapeWrappedMaterialSymbol {
+                    shape: MaterialShape.Shape.Cookie7Sided
+                    color: Appearance.colors.colSecondaryContainer
+                    colSymbol: Appearance.colors.colOnSecondaryContainer
+                    text: "skip_previous"
+                    iconSize: 14
+                    fill: 1
+                    padding: 7
+
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.currentPlayer?.previous()
                     }
-                    spacing: 4
-                    visible: MprisController.activePlayer !== null
+                }
 
-                    RippleButton {
-                        implicitWidth: 26
-                        implicitHeight: 26
-                        buttonRadius: Appearance.rounding?.full ?? 999
-                        colBackground: "transparent"
-                        colBackgroundHover: ColorUtils.transparentize("#ffffff", 0.8)
-                        colRipple: ColorUtils.transparentize("#ffffff", 0.7)
-                        downAction: () => root.currentPlayer?.previous()
+                MaterialShapeWrappedMaterialSymbol {
+                    shape: MaterialShape.Shape.Cookie12Sided
+                    color: Appearance.colors.colPrimary
+                    colSymbol: Appearance.colors.colOnPrimary
+                    text: root.currentPlayer?.isPlaying ? "pause" : "play_arrow"
+                    iconSize: 18
+                    fill: 1
+                    padding: 8
 
-                        MaterialSymbol {
-                            anchors.centerIn: parent
-                            text: "skip_previous"
-                            iconSize: 16
-                            fill: 1
-                            color: Appearance.colors.colPrimary
-                        }
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.currentPlayer?.togglePlaying()
                     }
+                }
 
-                    MaterialShapeWrappedMaterialSymbol {
-                        shape: MaterialShape.Shape.Cookie12Sided
-                        color: Appearance.colors.colPrimary
-                        colSymbol: Appearance.colors.colOnPrimary
-                        text: root.currentPlayer?.isPlaying ? "pause" : "play_arrow"
-                        iconSize: 18
-                        fill: 1
-                        padding: 6
+                MaterialShapeWrappedMaterialSymbol {
+                    shape: MaterialShape.Shape.Cookie7Sided
+                    color: Appearance.colors.colSecondaryContainer
+                    colSymbol: Appearance.colors.colOnSecondaryContainer
+                    text: "skip_next"
+                    iconSize: 14
+                    fill: 1
+                    padding: 7
 
-                        MouseArea {
-                            anchors.fill: parent
-                            onClicked: root.currentPlayer?.togglePlaying()
-                        }
-                    }
-
-                    RippleButton {
-                        implicitWidth: 26
-                        implicitHeight: 26
-                        buttonRadius: Appearance.rounding?.full ?? 999
-                        colBackground: "transparent"
-                        colBackgroundHover: ColorUtils.transparentize("#ffffff", 0.8)
-                        colRipple: ColorUtils.transparentize("#ffffff", 0.7)
-                        downAction: () => root.currentPlayer?.next()
-
-                        MaterialSymbol {
-                            anchors.centerIn: parent
-                            text: "skip_next"
-                            iconSize: 16
-                            fill: 1
-                            color: Appearance.colors.colPrimary
-                        }
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.currentPlayer?.next()
                     }
                 }
             }
