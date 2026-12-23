@@ -1,3 +1,5 @@
+# Upstream community preset gallery. Uploads and removal PRs must target this
+# repo; override with PRESET_SHARE_REPO only for a compatible gallery.
 UPSTREAM="${PRESET_SHARE_REPO:-pctrade/end4-pCpresets}"
 BASE_BRANCH="main"
 
