@@ -192,16 +192,17 @@ def edit_lua(file_path, output, set_pairs, reset_keys):
     reset_set = set(reset_keys)
     segments = split_blocks(lines)
 
-    target_idx = None
-    for i, seg in enumerate(segments):
-        if seg[0] == 'block' and seg[1] == output:
-            target_idx = i
-            break
+    target_indices = [i for i, seg in enumerate(segments) if seg[0] == 'block' and seg[1] == output]
 
-    if target_idx is not None:
+    if target_indices:
+        # Keep only the last rule for this output (last one wins in Lua),
+        # removing stale/duplicate hl.monitor blocks that would override updates.
+        target_idx = target_indices[-1]
         _, _, block_lines = segments[target_idx]
         new_block_lines = edit_block_lines(block_lines, set_dict, reset_set)
         segments[target_idx] = ('block', output, new_block_lines)
+        for i in reversed(target_indices[:-1]):
+            del segments[i]
     elif reset_set and not set_dict:
         print(f"No existing block for output '{output}', nothing to reset.")
     else:
