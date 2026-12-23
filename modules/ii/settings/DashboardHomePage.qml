@@ -806,27 +806,42 @@ Item {
                             width: dotsUpdateButton.width
                             padding: 8
                             modal: false
+                            transformOrigin: Item.Top
                             closePolicy: Popup.CloseOnPressOutsideParent | Popup.CloseOnEscape
 
                             enter: Transition {
-                                NumberAnimation {
-                                    property: "opacity"
-                                    from: 0
-                                    to: 1
-                                    duration: Appearance.animation.elementMoveFast.duration
-                                    easing.type: Easing.BezierSpline
-                                    easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve
+                                ParallelAnimation {
+                                    SpringAnimation {
+                                        property: "scale"
+                                        from: 0.25
+                                        to: 1
+                                        spring: 2.6
+                                        damping: 0.32
+                                    }
+                                    NumberAnimation {
+                                        property: "opacity"
+                                        from: 0
+                                        to: 1
+                                        duration: 220
+                                        easing.type: Easing.OutQuad
+                                    }
                                 }
                             }
 
                             exit: Transition {
-                                NumberAnimation {
-                                    property: "opacity"
-                                    from: 1
-                                    to: 0
-                                    duration: Appearance.animation.elementMoveFast.duration
-                                    easing.type: Easing.BezierSpline
-                                    easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve
+                                ParallelAnimation {
+                                    NumberAnimation {
+                                        property: "scale"
+                                        to: 0.25
+                                        duration: 260
+                                        easing.type: Easing.InBack
+                                    }
+                                    NumberAnimation {
+                                        property: "opacity"
+                                        to: 0
+                                        duration: 220
+                                        easing.type: Easing.InQuad
+                                    }
                                 }
                             }
 
