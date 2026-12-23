@@ -475,6 +475,7 @@ Singleton {
                         property bool showTitles: true
                         property string shapeStyle: "default" // "default", "material"
                         property string backgroundShape: "Cookie4Sided"
+                        property real materialSize: 120
                         property string placementStrategy: "free" // "free", "leastBusy", "mostBusy"
                         property real x: 800
                         property real y: 500

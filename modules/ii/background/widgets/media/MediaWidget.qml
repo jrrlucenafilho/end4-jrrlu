@@ -65,7 +65,11 @@ AbstractBackgroundWidget {
         ? root.doubleCardHeight
         : root.cardHeight
 
-    property real widgetWidth: root.materialShape ? root.baseWidgetHeight : root.baseWidgetWidth
+    property real materialSize: root.configEntry.materialSize ?? root.cardHeight
+    property real widgetWidth: root.materialShape ? root.materialSize : root.baseWidgetWidth
+    readonly property real widgetHeight: root.materialShape
+        ? root.materialSize
+        : (root.baseWidgetHeight + (root.sizeMode === "1x3" && root.showLyrics ? 264 : 0))
 
     function modeForWidth(value) {
         var mid1 = (root.snapWidth1 + root.snapWidth2) / 2
@@ -87,6 +91,7 @@ AbstractBackgroundWidget {
     }
 
     Behavior on widgetWidth {
+        enabled: !root.materialShape
         animation: Appearance.animation.elementResize.numberAnimation.createObject(this)
     }
 
@@ -148,12 +153,11 @@ AbstractBackgroundWidget {
         blurred: !root.materialShape && Config.options.background.widgets.blurWidgets
         color: root.materialShape ? "transparent" : Appearance.colors.colPrimaryContainer
         implicitWidth: root.widgetWidth
-        implicitHeight: root.materialShape
-            ? root.baseWidgetHeight
-            : (root.baseWidgetHeight + (root.sizeMode === "1x3" && root.showLyrics ? 264 : 0))
+        implicitHeight: root.widgetHeight
         clip: !root.materialShape
 
         Behavior on implicitHeight {
+            enabled: !root.materialShape
             NumberAnimation { duration: 300; easing.type: Easing.OutCubic }
         }
 
@@ -1035,10 +1039,20 @@ AbstractBackgroundWidget {
             anchorItem: card
             hoverActive: root.containsMouse
             locked: Config.options.background.widgetsLocked
-            currentWidth: root.widgetWidth
+            currentWidth: root.materialShape ? root.materialSize : root.widgetWidth
             resizeMode: "diagonal"
-            onResizedXY: (dx, dy, startWidth) => { root.sizeMode = root.modeForDrag(dx, dy, startWidth) }
-            onResizeFinished: { root.configEntry.sizeMode = root.sizeMode }
+            onResizedXY: (dx, dy, startWidth) => {
+                if (root.materialShape)
+                    root.materialSize = Math.max(80, startWidth + Math.max(dx, dy));
+                else
+                    root.sizeMode = root.modeForDrag(dx, dy, startWidth);
+            }
+            onResizeFinished: {
+                if (root.materialShape)
+                    root.configEntry.materialSize = root.materialSize;
+                else
+                    root.configEntry.sizeMode = root.sizeMode;
+            }
         }
     }
 }
