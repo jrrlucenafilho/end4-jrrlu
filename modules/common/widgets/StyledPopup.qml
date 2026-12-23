@@ -99,7 +99,6 @@ LazyLoader {
             return Math.max(margin, Math.min(base, maxLeft))
         }
         readonly property Item groupBox: root.group ? root.group.box : root.hoverTarget
-        readonly property var barWin: root.hoverTarget?.QsWindow?.window ?? null
         readonly property var barLayer: {
             const levels = HyprlandData.layers[popupWindow.screen.name]?.levels
             if (!levels) return null
@@ -110,11 +109,11 @@ LazyLoader {
             }
             return null
         }
-        readonly property real originX: barLayer ? barLayer.x : (!barWin ? 0 : (barWin.anchors.left ? barWin.margins.left : popupWindow.screen.width - barWin.width - barWin.margins.right))
-        readonly property real originY: barLayer ? barLayer.y : (!barWin ? 0 : (barWin.anchors.top ? barWin.margins.top : popupWindow.screen.height - barWin.height - barWin.margins.bottom))
+        // boxPos is local to this monitor's bar window; popup margins are also
+        // relative to the monitor, so do not add the monitor's global x/y.
         readonly property point boxPos: groupBox ? groupBox.mapToItem(null, 0, 0) : Qt.point(0, 0)
-        readonly property real boxX: originX + boxPos.x
-        readonly property real boxY: originY + boxPos.y
+        readonly property real boxX: boxPos.x
+        readonly property real boxY: boxPos.y
         readonly property real boxW: groupBox ? groupBox.width : 0
         readonly property real boxH: groupBox ? groupBox.height : 0
         readonly property real cardWidth: popupBackground.implicitWidth
