@@ -12,6 +12,7 @@ DashboardCard {
     property string icon: "tune"
     property var tileShape: MaterialShape.Shape.Flower
     property bool showPercent: true
+    property bool showRevertLabel: false
 
     property var override: null
     readonly property var control: override ?? SettingsQuickControls.controls[controlKey] ?? null
@@ -50,21 +51,34 @@ DashboardCard {
             }
 
             RippleButton {
+                id: resetButton
                 visible: root.control?.reset !== undefined && Math.abs(root.current - (root.control?.defaultValue ?? root.current)) > 0.0001
-                implicitWidth: 30
+                implicitWidth: root.showRevertLabel ? revertText.implicitWidth + 24 : 30
                 implicitHeight: 30
                 buttonRadius: 15
+                horizontalPadding: root.showRevertLabel ? 12 : 0
                 colBackground: Qt.rgba(1, 1, 1, 0.12)
                 colBackgroundHover: Qt.rgba(1, 1, 1, 0.22)
                 colRipple: Qt.rgba(1, 1, 1, 0.3)
                 downAction: () => root.control.reset()
 
-                contentItem: MaterialSymbol {
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                    text: "restart_alt"
-                    iconSize: 18
-                    color: Appearance.colors.colOnSecondaryContainer
+                contentItem: Item {
+                    MaterialSymbol {
+                        anchors.centerIn: parent
+                        visible: !root.showRevertLabel
+                        text: "restart_alt"
+                        iconSize: 18
+                        color: Appearance.colors.colOnSecondaryContainer
+                    }
+                    StyledText {
+                        id: revertText
+                        anchors.centerIn: parent
+                        visible: root.showRevertLabel
+                        text: Translation.tr("Revert")
+                        font.pixelSize: Appearance.font.pixelSize.smaller
+                        font.weight: Font.Medium
+                        color: Appearance.colors.colOnSecondaryContainer
+                    }
                 }
 
                 StyledToolTip {
