@@ -770,12 +770,16 @@ Item {
                             }
 
                             RippleButton {
+                                id: dotsUpdateButton
                                 Layout.fillWidth: true
                                 implicitHeight: 38
                                 buttonRadius: 19
                                 colBackground: Qt.rgba(1, 1, 1, 0.12)
                                 colBackgroundHover: Qt.rgba(1, 1, 1, 0.22)
-                                downAction: () => DotsUpdater.runUpdateDots()
+                                downAction: () => {
+                                    if (dotsUpdateMenu.opened) dotsUpdateMenu.close();
+                                    else dotsUpdateMenu.open();
+                                }
                                 contentItem: RowLayout {
                                     spacing: 6
                                     Item { Layout.fillWidth: true }
@@ -790,6 +794,111 @@ Item {
                                         color: Appearance.colors.colOnTertiaryContainer
                                     }
                                     Item { Layout.fillWidth: true }
+                                }
+                            }
+                        }
+
+                        Popup {
+                            id: dotsUpdateMenu
+                            parent: dotsUpdateButton
+                            x: dotsUpdateButton.width - width
+                            y: dotsUpdateButton.height + 6
+                            width: Math.max(dotsUpdateButton.width, 210)
+                            padding: 8
+                            modal: false
+                            closePolicy: Popup.CloseOnPressOutside | Popup.CloseOnEscape
+
+                            enter: Transition {
+                                NumberAnimation {
+                                    property: "opacity"
+                                    from: 0
+                                    to: 1
+                                    duration: Appearance.animation.elementMoveFast.duration
+                                    easing.type: Easing.BezierSpline
+                                    easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve
+                                }
+                            }
+
+                            exit: Transition {
+                                NumberAnimation {
+                                    property: "opacity"
+                                    from: 1
+                                    to: 0
+                                    duration: Appearance.animation.elementMoveFast.duration
+                                    easing.type: Easing.BezierSpline
+                                    easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve
+                                }
+                            }
+
+                            background: Item {
+                                StyledRectangularShadow { target: dotsMenuBg }
+                                Rectangle {
+                                    id: dotsMenuBg
+                                    anchors.fill: parent
+                                    radius: Appearance.rounding.normal
+                                    color: Appearance.m3colors.m3surfaceContainerHigh
+                                    border.width: 1
+                                    border.color: Appearance.colors.colLayer0Border
+                                }
+                            }
+
+                            contentItem: ColumnLayout {
+                                spacing: 2
+
+                                RippleButton {
+                                    Layout.fillWidth: true
+                                    implicitHeight: 40
+                                    buttonRadius: Appearance.rounding.small
+                                    colBackground: "transparent"
+                                    colBackgroundHover: Appearance.colors.colLayer2Hover
+                                    colRipple: Appearance.colors.colLayer2Active
+                                    horizontalPadding: 12
+                                    onClicked: {
+                                        dotsUpdateMenu.close();
+                                        DotsUpdater.runUpdateDots();
+                                    }
+                                    contentItem: RowLayout {
+                                        spacing: 10
+                                        MaterialSymbol {
+                                            text: "deployed_code_update"
+                                            iconSize: Appearance.font.pixelSize.normal
+                                            color: Appearance.colors.colOnLayer0
+                                        }
+                                        StyledText {
+                                            Layout.fillWidth: true
+                                            text: Translation.tr("Update end4-jrrlu")
+                                            color: Appearance.colors.colOnLayer0
+                                            font.pixelSize: Appearance.font.pixelSize.small
+                                        }
+                                    }
+                                }
+
+                                RippleButton {
+                                    Layout.fillWidth: true
+                                    implicitHeight: 40
+                                    buttonRadius: Appearance.rounding.small
+                                    colBackground: "transparent"
+                                    colBackgroundHover: Appearance.colors.colLayer2Hover
+                                    colRipple: Appearance.colors.colLayer2Active
+                                    horizontalPadding: 12
+                                    onClicked: {
+                                        dotsUpdateMenu.close();
+                                        DotsUpdater.runUpdateBaseEnd4();
+                                    }
+                                    contentItem: RowLayout {
+                                        spacing: 10
+                                        MaterialSymbol {
+                                            text: "update"
+                                            iconSize: Appearance.font.pixelSize.normal
+                                            color: Appearance.colors.colOnLayer0
+                                        }
+                                        StyledText {
+                                            Layout.fillWidth: true
+                                            text: Translation.tr("Update base end4")
+                                            color: Appearance.colors.colOnLayer0
+                                            font.pixelSize: Appearance.font.pixelSize.small
+                                        }
+                                    }
                                 }
                             }
                         }

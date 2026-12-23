@@ -39,4 +39,24 @@ Singleton {
         Quickshell.execDetached(["kitty", "--hold", "bash", "-c", updateScript])
         Qt.callLater(() => GlobalStates.settingsOpen = false)
     }
+
+    function runUpdateBaseEnd4() {
+        const updateScript = `
+            set -e
+            DIR="$HOME/.cache/dots-hyprland"
+
+            if [ -d "$DIR/.git" ]; then
+                git -C "$DIR" pull --ff-only
+            else
+                rm -rf "$DIR"
+                git clone https://github.com/end-4/dots-hyprland.git "$DIR"
+            fi
+
+            cd "$DIR"
+            ./setup install
+        `
+
+        Quickshell.execDetached(["kitty", "--hold", "bash", "-c", updateScript])
+        Qt.callLater(() => GlobalStates.settingsOpen = false)
+    }
 }
