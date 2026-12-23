@@ -918,20 +918,6 @@ AbstractBackgroundWidget {
             anchors.fill: parent
             visible: root.materialShape
 
-            MaterialShape {
-                id: materialShadowShape
-                anchors.fill: parent
-                color: Appearance.colors.colPrimaryContainer
-                shape: root.shapeType
-                visible: false
-            }
-
-            StyledDropShadow {
-                target: materialShadowShape
-                z: -1
-                visible: Config.options.background.widgets.shadow
-            }
-
             Item {
                 anchors.fill: parent
                 layer.enabled: true
