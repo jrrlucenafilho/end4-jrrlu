@@ -970,8 +970,8 @@ AbstractBackgroundWidget {
                 anchors {
                     right: parent.right
                     bottom: parent.bottom
-                    rightMargin: 6 * root.materialControlScale
-                    bottomMargin: 6 * root.materialControlScale
+                    rightMargin: 2 * root.materialControlScale
+                    bottomMargin: 2 * root.materialControlScale
                 }
                 spacing: 4 * root.materialControlScale
                 visible: MprisController.activePlayer !== null
