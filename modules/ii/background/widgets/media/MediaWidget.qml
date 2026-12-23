@@ -164,7 +164,7 @@ AbstractBackgroundWidget {
 
         Loader {
             anchors.fill: parent
-            visible: !root.materialShape
+            active: !root.materialShape
             sourceComponent: {
                 if (root.sizeMode === "1x1") return oneByOneContent
                 if (root.sizeMode === "1x2") return oneByTwoContent
@@ -914,10 +914,13 @@ AbstractBackgroundWidget {
             }
         }
 
-        Item {
-            id: materialContent
+        Loader {
+            id: materialLoader
             anchors.fill: parent
-            visible: root.materialShape
+            active: root.materialShape
+            sourceComponent: Item {
+                id: materialContent
+                anchors.fill: parent
 
             MaterialShape {
                 id: materialShadowShape
@@ -1026,6 +1029,7 @@ AbstractBackgroundWidget {
                         onClicked: root.currentPlayer?.next()
                     }
                 }
+            }
             }
         }
 
