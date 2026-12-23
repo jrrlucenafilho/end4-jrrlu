@@ -801,9 +801,9 @@ Item {
                         Popup {
                             id: dotsUpdateMenu
                             parent: dotsUpdateButton
-                            x: dotsUpdateButton.width - width
+                            x: 0
                             y: dotsUpdateButton.height + 6
-                            width: Math.max(dotsUpdateButton.width, 210)
+                            width: dotsUpdateButton.width
                             padding: 8
                             modal: false
                             closePolicy: Popup.CloseOnPressOutsideParent | Popup.CloseOnEscape
