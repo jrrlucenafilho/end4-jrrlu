@@ -1098,6 +1098,48 @@ ContentPage {
         }
 
                 ContentSection {
+            icon: "music_note"
+            shape: MaterialShape.Shape.Cookie9Sided
+            title: Translation.tr("Media widget")
+
+            readonly property var mediaEntry: Config.options.background.widgets.media
+
+            GroupedList {
+                ConfigSwitch {
+                    Layout.fillWidth: true
+                    buttonIcon: "check"
+                    text: Translation.tr("Enable")
+                    checked: Config.options.background.widgets.media.enable
+                    onCheckedChanged: {
+                        Config.options.background.widgets.media.enable = checked;
+                    }
+                }
+                ConfigSelectionArray {
+                    text: Translation.tr("Shape")
+                    icon: "shapes"
+                    currentValue: Config.options.background.widgets.media.shapeStyle ?? "default"
+                    options: [
+                        { displayName: Translation.tr("Default shape"), icon: "rounded_corner", value: "default" },
+                        { displayName: Translation.tr("Material shape"), icon: "shapes", value: "material" }
+                    ]
+                    onSelected: newValue => {
+                        Config.options.background.widgets.media.shapeStyle = newValue
+                    }
+                }
+                ConfigSelectionShapeArray {
+                    visible: (Config.options.background.widgets.media.shapeStyle ?? "default") === "material"
+                    currentValue: Config.options.background.widgets.media.backgroundShape ?? "Cookie4Sided"
+                    shapeColor: Appearance.colors.colPrimary
+                    backgroundColor: Appearance.colors.colPrimaryContainer
+                    options: ["Circle", "Square", "Slanted", "Arch", "Arrow", "SemiCircle", "Oval", "Pill", "Triangle", "Diamond", "ClamShell", "Pentagon", "Gem", "Sunny", "VerySunny", "Cookie4Sided", "Cookie6Sided", "Cookie7Sided", "Cookie9Sided", "Cookie12Sided", "Ghostish", "Clover4Leaf", "Clover8Leaf", "Burst", "SoftBurst", "Flower", "Puffy", "PuffyDiamond", "PixelCircle", "Bun", "Heart"]
+                    onSelected: newValue => {
+                        Config.options.background.widgets.media.backgroundShape = newValue
+                    }
+                }
+            }
+        }
+
+        ContentSection {
             id: settingsVisualizer
             icon: "graphic_eq"
             shape: MaterialShape.Shape.Burst

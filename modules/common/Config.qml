@@ -473,6 +473,7 @@ Singleton {
                         property bool showControls: true
                         property bool showLyrics: false
                         property bool showTitles: true
+                        property string shapeStyle: "default" // "default", "material"
                         property string backgroundShape: "Cookie4Sided"
                         property string placementStrategy: "free" // "free", "leastBusy", "mostBusy"
                         property real x: 800

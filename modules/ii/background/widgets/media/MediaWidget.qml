@@ -48,6 +48,9 @@ AbstractBackgroundWidget {
     readonly property real snapWidth3: root.singleWidth * 3 + root.cardSpacing * 2
 
     property string sizeMode: root.configEntry.sizeMode ?? "1x3"
+    readonly property string shapeStyle: root.configEntry.shapeStyle ?? "default"
+    readonly property bool materialShape: root.shapeStyle === "material"
+    readonly property int shapeType: ShapeUtils.getShape(root.configEntry.backgroundShape ?? "Cookie4Sided")
 
     property real widgetWidth: {
         switch (root.sizeMode) {
@@ -129,18 +132,21 @@ AbstractBackgroundWidget {
     StyledRectangularShadow {
         target: card
         z: -2
-        visible: Config.options.background.widgets.shadow
+        visible: Config.options.background.widgets.shadow && !root.materialShape
     }
 
     WidgetCard {
         id: card
         widget: root
         shadowed: false
+        glass: !root.materialShape
+        blurred: !root.materialShape && Config.options.background.widgets.blurWidgets
+        color: root.materialShape ? "transparent" : Appearance.colors.colPrimaryContainer
         implicitWidth: root.widgetWidth
         implicitHeight: (root.sizeMode === "2x3" || root.sizeMode === "2x2")
             ? root.doubleCardHeight
             : (root.cardHeight + (root.sizeMode === "1x3" && root.showLyrics ? 264 : 0))
-        clip: true
+        clip: !root.materialShape
 
         Behavior on implicitHeight {
             NumberAnimation { duration: 300; easing.type: Easing.OutCubic }
@@ -148,6 +154,7 @@ AbstractBackgroundWidget {
 
         Loader {
             anchors.fill: parent
+            visible: !root.materialShape
             sourceComponent: {
                 if (root.sizeMode === "1x1") return oneByOneContent
                 if (root.sizeMode === "1x2") return oneByTwoContent
@@ -892,6 +899,128 @@ AbstractBackgroundWidget {
                         dimColor: Appearance.colors.colSubtext
                         indicatorColor: Appearance.colors.colPrimary
                         indicatorShapeColor: Appearance.colors.colOnPrimary
+                    }
+                }
+            }
+        }
+
+        Item {
+            id: materialContent
+            anchors.fill: parent
+            visible: root.materialShape
+
+            MaterialShape {
+                id: materialShadowShape
+                anchors.fill: parent
+                color: Appearance.colors.colPrimaryContainer
+                shape: root.shapeType
+                visible: false
+            }
+
+            StyledDropShadow {
+                target: materialShadowShape
+                z: -1
+                visible: Config.options.background.widgets.shadow
+            }
+
+            Item {
+                anchors.fill: parent
+                layer.enabled: true
+                layer.effect: OpacityMask {
+                    maskSource: MaterialShape {
+                        width: materialContent.width
+                        height: materialContent.height
+                        shape: root.shapeType
+                    }
+                }
+
+                StyledImage {
+                    anchors.fill: parent
+                    source: root.displayedArtFilePath
+                    fillMode: Image.PreserveAspectCrop
+                    cache: false
+                    antialiasing: true
+                    sourceSize.width: materialContent.width * 2
+                    sourceSize.height: materialContent.height * 2
+                    visible: root.displayedArtFilePath !== ""
+                }
+
+                MaterialSymbol {
+                    anchors.centerIn: parent
+                    fill: 1
+                    text: "music_note"
+                    iconSize: Math.min(materialContent.width, materialContent.height) / 3
+                    color: Appearance.colors.colOnPrimaryContainer
+                    visible: root.displayedArtFilePath === ""
+                }
+
+                Rectangle {
+                    anchors.fill: parent
+                    gradient: Gradient {
+                        GradientStop { position: 0.0; color: "transparent" }
+                        GradientStop { position: 0.55; color: ColorUtils.transparentize("#000000", 0.85) }
+                        GradientStop { position: 1.0; color: ColorUtils.transparentize("#000000", 0.1) }
+                    }
+                }
+
+                RowLayout {
+                    anchors {
+                        bottom: parent.bottom
+                        horizontalCenter: parent.horizontalCenter
+                        bottomMargin: 10
+                    }
+                    spacing: 4
+                    visible: MprisController.activePlayer !== null
+
+                    RippleButton {
+                        implicitWidth: 26
+                        implicitHeight: 26
+                        buttonRadius: Appearance.rounding?.full ?? 999
+                        colBackground: "transparent"
+                        colBackgroundHover: ColorUtils.transparentize("#ffffff", 0.8)
+                        colRipple: ColorUtils.transparentize("#ffffff", 0.7)
+                        downAction: () => root.currentPlayer?.previous()
+
+                        MaterialSymbol {
+                            anchors.centerIn: parent
+                            text: "skip_previous"
+                            iconSize: 16
+                            fill: 1
+                            color: Appearance.colors.colPrimary
+                        }
+                    }
+
+                    MaterialShapeWrappedMaterialSymbol {
+                        shape: MaterialShape.Shape.Cookie12Sided
+                        color: Appearance.colors.colPrimary
+                        colSymbol: Appearance.colors.colOnPrimary
+                        text: root.currentPlayer?.isPlaying ? "pause" : "play_arrow"
+                        iconSize: 18
+                        fill: 1
+                        padding: 6
+
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: root.currentPlayer?.togglePlaying()
+                        }
+                    }
+
+                    RippleButton {
+                        implicitWidth: 26
+                        implicitHeight: 26
+                        buttonRadius: Appearance.rounding?.full ?? 999
+                        colBackground: "transparent"
+                        colBackgroundHover: ColorUtils.transparentize("#ffffff", 0.8)
+                        colRipple: ColorUtils.transparentize("#ffffff", 0.7)
+                        downAction: () => root.currentPlayer?.next()
+
+                        MaterialSymbol {
+                            anchors.centerIn: parent
+                            text: "skip_next"
+                            iconSize: 16
+                            fill: 1
+                            color: Appearance.colors.colPrimary
+                        }
                     }
                 }
             }
