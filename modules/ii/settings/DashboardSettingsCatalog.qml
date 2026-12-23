@@ -39,6 +39,15 @@ QtObject {
         else DisplaysState.applyAndSave(index);
     }
 
+    function displayCleanScale(pixelSize, requested) {
+        let logical = pixelSize / requested;
+        if (logical === Math.round(logical)) return requested;
+        const snapped = Math.round(requested * 120) / 120;
+        logical = pixelSize / snapped;
+        if (logical === Math.round(logical)) return Math.fround(snapped);
+        return null;
+    }
+
     function displayValidScales() {
         const monitor = DisplaysState.monitor;
         const width = Number(monitor?.width ?? 0);
@@ -48,12 +57,9 @@ QtObject {
         const divisor = gcd(width, height);
         const scales = [];
         for (let multiple = Math.max(1, Math.floor(divisor / 0.25)); multiple >= 1; multiple--) {
-            const scale = divisor / multiple;
+            const scale = Math.fround(divisor / multiple);
             if (scale < 0.5 || scale > 3) continue;
-            const logicalWidth = width / scale;
-            const logicalHeight = height / scale;
-            if (Math.abs(logicalWidth - Math.round(logicalWidth)) < 1e-6 &&
-                Math.abs(logicalHeight - Math.round(logicalHeight)) < 1e-6)
+            if (displayCleanScale(width, scale) === scale && displayCleanScale(height, scale) === scale)
                 scales.push(scale);
         }
         return scales.length > 0 ? scales : [1];
