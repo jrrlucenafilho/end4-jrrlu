@@ -52,7 +52,7 @@ AbstractBackgroundWidget {
     readonly property bool materialShape: root.shapeStyle === "material"
     readonly property int shapeType: ShapeUtils.getShape(root.configEntry.backgroundShape ?? "Cookie4Sided")
 
-    property real widgetWidth: {
+    readonly property real baseWidgetWidth: {
         switch (root.sizeMode) {
             case "1x1": return root.snapWidth1
             case "1x2": return root.snapWidth2
@@ -61,6 +61,11 @@ AbstractBackgroundWidget {
             default:    return root.snapWidth3
         }
     }
+    readonly property real baseWidgetHeight: (root.sizeMode === "2x3" || root.sizeMode === "2x2")
+        ? root.doubleCardHeight
+        : root.cardHeight
+
+    property real widgetWidth: root.materialShape ? root.baseWidgetHeight : root.baseWidgetWidth
 
     function modeForWidth(value) {
         var mid1 = (root.snapWidth1 + root.snapWidth2) / 2
@@ -143,9 +148,9 @@ AbstractBackgroundWidget {
         blurred: !root.materialShape && Config.options.background.widgets.blurWidgets
         color: root.materialShape ? "transparent" : Appearance.colors.colPrimaryContainer
         implicitWidth: root.widgetWidth
-        implicitHeight: (root.sizeMode === "2x3" || root.sizeMode === "2x2")
-            ? root.doubleCardHeight
-            : (root.cardHeight + (root.sizeMode === "1x3" && root.showLyrics ? 264 : 0))
+        implicitHeight: root.materialShape
+            ? root.baseWidgetHeight
+            : (root.baseWidgetHeight + (root.sizeMode === "1x3" && root.showLyrics ? 264 : 0))
         clip: !root.materialShape
 
         Behavior on implicitHeight {
