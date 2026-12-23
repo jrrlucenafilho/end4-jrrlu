@@ -19,8 +19,9 @@ DashboardCard {
 
     readonly property var allOptions: control?.options ?? []
     readonly property real gridSpacing: 6
+    readonly property real maxTileSize: 48
 
-    // Fit the shape grid into the card without leaving a large empty gap.
+    // Fit the shape grid into the card without growing icons beyond the standard size.
     readonly property var gridMetrics: {
         const availableWidth = Math.max(1, width - 28);
         const availableHeight = Math.max(1, flick.height);
@@ -30,14 +31,15 @@ DashboardCard {
             const rows = Math.ceil(count / colCount);
             const widthSize = (availableWidth - (colCount - 1) * gridSpacing) / colCount;
             const heightSize = (availableHeight - (rows - 1) * gridSpacing) / rows;
-            const size = Math.min(widthSize, heightSize);
-            if (size > best.size)
+            const size = Math.min(widthSize, heightSize, maxTileSize);
+            if (size > best.size + 0.001 || (Math.abs(size - best.size) <= 0.001 && colCount > best.columns))
                 best = { columns: colCount, size: size };
         }
         return best;
     }
     readonly property int columns: gridMetrics.columns
-    readonly property real tileSize: Math.max(12, gridMetrics.size)
+    readonly property real tileSize: Math.max(12, Math.min(maxTileSize, gridMetrics.size))
+    readonly property real gridWidth: columns * tileSize + (columns - 1) * gridSpacing
 
     tint: Appearance.colors.colPrimaryContainer
 
@@ -118,7 +120,8 @@ DashboardCard {
 
             Flow {
                 id: grid
-                width: flick.width
+                width: root.gridWidth
+                x: Math.max(0, (flick.width - width) / 2)
                 spacing: root.gridSpacing
 
                 Repeater {
