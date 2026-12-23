@@ -39,14 +39,6 @@ QtObject {
         else DisplaysState.applyAndSave(index);
     }
 
-    function displayUpdate(changes, hdr = false) {
-        if (DisplaysState.monitorCount === 0) return;
-        const index = DisplaysState.selectedIndex;
-        DisplaysState.updateMonitor(index, changes);
-        if (hdr) DisplaysState.saveHdr(index);
-        else DisplaysState.applyAndSave(index);
-    }
-
     function displayMainMonitor() {
         const monitors = Array.from(DisplaysState.monitors ?? []);
         return monitors.find(m => !m.disabled) ?? monitors[0] ?? null;
