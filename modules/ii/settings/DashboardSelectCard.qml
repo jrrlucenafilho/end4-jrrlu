@@ -9,6 +9,7 @@ DashboardCard {
 
     property string controlKey: ""
     property string title: ""
+    property string subtitle: ""
     property string icon: "tune"
     property var tileShape: MaterialShape.Shape.Pentagon
 
@@ -37,13 +38,28 @@ DashboardCard {
                 colSymbol: Appearance.colors.colOnTertiary
             }
 
-            StyledText {
+            ColumnLayout {
                 Layout.fillWidth: true
-                text: root.title
-                font.pixelSize: Appearance.font.pixelSize.larger
-                font.weight: Font.DemiBold
-                color: Appearance.colors.colOnTertiaryContainer
-                elide: Text.ElideRight
+                spacing: 2
+
+                StyledText {
+                    Layout.fillWidth: true
+                    text: root.title
+                    font.pixelSize: Appearance.font.pixelSize.larger
+                    font.weight: Font.DemiBold
+                    color: Appearance.colors.colOnTertiaryContainer
+                    elide: Text.ElideRight
+                }
+
+                StyledText {
+                    Layout.fillWidth: true
+                    visible: root.subtitle !== ""
+                    text: root.subtitle
+                    font.pixelSize: Appearance.font.pixelSize.smaller
+                    color: Appearance.colors.colOnTertiaryContainer
+                    opacity: 0.7
+                    elide: Text.ElideRight
+                }
             }
 
             RippleButton {

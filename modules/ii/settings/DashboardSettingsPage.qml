@@ -1019,6 +1019,7 @@ Item {
                                 controlKey: slot.modelData.key
                                 override: catalog.controlFor(slot.modelData.key)
                                 title: slot.modelData.title
+                                subtitle: slot.modelData.subtitle ?? ""
                                 icon: slot.modelData.icon
                                 tileShape: slot.modelData.shape
                                 pager: root.pager
