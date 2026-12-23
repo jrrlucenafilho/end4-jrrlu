@@ -680,9 +680,9 @@ QtObject {
         },
         {
             page: Translation.tr("Desktop"), title: Translation.tr("Media"), icon: "music_note", cards: [
+                { type: "shape", when: "mediamaterial", key: "desktop:Media shape", title: Translation.tr("Material shape"), icon: "shapes" },
                 { type: "toggle", key: "desktop:Media/Enable", title: Translation.tr("Enable"), icon: "music_note" },
-                { type: "select", key: "desktop:Media shape style", title: Translation.tr("Shape style"), icon: "shapes" },
-                { type: "shape", when: "mediamaterial", key: "desktop:Media shape", title: Translation.tr("Material shape"), icon: "shapes" }
+                { type: "select", key: "desktop:Media shape style", title: Translation.tr("Shape style"), icon: "shapes" }
             ]
         },
         {
