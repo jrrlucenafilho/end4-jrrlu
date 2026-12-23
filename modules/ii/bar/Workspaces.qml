@@ -472,26 +472,19 @@ ButtonMouseArea {
             index: trailingIndicator.index
         }
 
-        StyledRectangle {
+        MaterialShape {
             id: indicatorRect
-
-            anchors {
-                verticalCenter: root.vertical ? undefined : parent.verticalCenter
-                horizontalCenter: root.vertical ? parent.horizontalCenter : undefined
-            }
+            shape: MaterialShape.Shape.Cookie12Sided
+            color: Appearance.colors.colPrimary
 
             property real indicatorPosition: Math.min(idxPair.idx1, idxPair.idx2) * root.workspaceButtonWidth + root.activeWorkspaceMargin
             property real indicatorLength: Math.abs(idxPair.idx1 - idxPair.idx2) * root.workspaceButtonWidth + root.activeWorkspaceSize
             property real indicatorThickness: root.activeWorkspaceSize
 
-            contentLayer: StyledRectangle.ContentLayer.Group
-            radius: indicatorThickness / 2
-            color: Appearance.colors.colPrimary
-
-            x: root.vertical ? null : indicatorPosition
-            y: root.vertical ? indicatorPosition : null
-            implicitWidth: root.vertical ? indicatorThickness : indicatorLength
-            implicitHeight: root.vertical ? indicatorLength : indicatorThickness
+            width: indicatorThickness
+            height: indicatorThickness
+            x: root.vertical ? (parent.width - width) / 2 : indicatorPosition + (indicatorLength - width) / 2
+            y: root.vertical ? indicatorPosition + (indicatorLength - height) / 2 : (parent.height - height) / 2
         }
     }
 }
