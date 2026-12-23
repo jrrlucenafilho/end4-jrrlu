@@ -971,7 +971,7 @@ AbstractBackgroundWidget {
                     right: parent.right
                     bottom: parent.bottom
                     rightMargin: 2 * root.materialControlScale
-                    bottomMargin: 2 * root.materialControlScale
+                    bottomMargin: -2 * root.materialControlScale
                 }
                 spacing: 4 * root.materialControlScale
                 visible: MprisController.activePlayer !== null
