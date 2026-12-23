@@ -912,7 +912,6 @@ AbstractBackgroundWidget {
             MaterialShape {
                 id: materialShadowShape
                 anchors.fill: parent
-                stretch: true
                 color: Appearance.colors.colPrimaryContainer
                 shape: root.shapeType
                 visible: false
@@ -931,14 +930,8 @@ AbstractBackgroundWidget {
                     maskSource: MaterialShape {
                         width: materialContent.width
                         height: materialContent.height
-                        stretch: true
                         shape: root.shapeType
                     }
-                }
-
-                Rectangle {
-                    anchors.fill: parent
-                    color: Appearance.colors.colPrimaryContainer
                 }
 
                 StyledImage {

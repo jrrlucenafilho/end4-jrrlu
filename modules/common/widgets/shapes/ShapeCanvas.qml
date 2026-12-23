@@ -6,7 +6,6 @@ Canvas {
     property color color: "#685496"
     property var roundedPolygon: null
     property bool polygonIsNormalized: true
-    property bool stretch: false
     property real borderWidth: 0
     property color borderColor: color
     property bool debug: false
@@ -64,10 +63,7 @@ Canvas {
 
         ctx.save();
         if (root.polygonIsNormalized) {
-            if (root.stretch)
-                ctx.scale(root.width, root.height);
-            else
-                ctx.scale(size, size);
+            ctx.scale(size, size);
         }
         ctx.translate(root.xOffset, root.yOffset);
 
