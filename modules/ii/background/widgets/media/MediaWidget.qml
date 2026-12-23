@@ -966,7 +966,7 @@ AbstractBackgroundWidget {
 
             }
 
-            Row {
+            RowLayout {
                 anchors {
                     right: parent.right
                     bottom: parent.bottom
@@ -977,6 +977,7 @@ AbstractBackgroundWidget {
                 visible: MprisController.activePlayer !== null
 
                 MaterialShapeWrappedMaterialSymbol {
+                    Layout.alignment: Qt.AlignBottom
                     shape: MaterialShape.Shape.Cookie7Sided
                     color: Appearance.colors.colSecondaryContainer
                     colSymbol: Appearance.colors.colOnSecondaryContainer
@@ -993,6 +994,7 @@ AbstractBackgroundWidget {
                 }
 
                 MaterialShapeWrappedMaterialSymbol {
+                    Layout.alignment: Qt.AlignBottom
                     shape: MaterialShape.Shape.Cookie12Sided
                     color: Appearance.colors.colPrimary
                     colSymbol: Appearance.colors.colOnPrimary
@@ -1009,6 +1011,7 @@ AbstractBackgroundWidget {
                 }
 
                 MaterialShapeWrappedMaterialSymbol {
+                    Layout.alignment: Qt.AlignBottom
                     shape: MaterialShape.Shape.Cookie7Sided
                     color: Appearance.colors.colSecondaryContainer
                     colSymbol: Appearance.colors.colOnSecondaryContainer
