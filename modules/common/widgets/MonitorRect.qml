@@ -159,6 +159,8 @@ Rectangle {
 
         onReleased: {
             root.isDragging = false
+            root.x = Qt.binding(() => (root.previewPositions[root.monitor.name]?.x ?? root.monitor.x) * root.scaleFactor + root.canvasOffset.x)
+            root.y = Qt.binding(() => (root.previewPositions[root.monitor.name]?.y ?? root.monitor.y) * root.scaleFactor + root.canvasOffset.y)
             if (root.snappedX === monitor.x && root.snappedY === monitor.y) {
                 root.monitorClicked(root.monitorIndex)
                 return

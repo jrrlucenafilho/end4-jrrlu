@@ -121,17 +121,60 @@ NestableObject {
         root._pendingChanges = pending
     }
 
+    function shQuote(value) {
+        return "'" + String(value).replace(/'/g, "'\"'\"'") + "'"
+    }
+
+    function saveMany(indices) {
+        const commands = []
+        let pending = Object.assign({}, root._pendingChanges)
+        for (const index of indices) {
+            const m = root.monitors[index]
+            const changed = pending[index]
+            if (!m || !m.name || !changed) continue
+            const changedKeys = new Set(Object.keys(changed))
+            const { setPairs, resetKeys } = root._fieldsToWrite(m, changedKeys)
+            if (Object.keys(setPairs).length === 0 && resetKeys.length === 0) continue
+
+            let args = ["python3", root.configuratorScriptPath, "--file", root.monitorsLuaPath, "--output", m.name]
+            for (const key in setPairs) args.push("--set", key, String(setPairs[key]))
+            for (const key of resetKeys) args.push("--reset", key)
+            commands.push(args.map(root.shQuote).join(" "))
+            delete pending[index]
+        }
+        root._pendingChanges = pending
+        if (commands.length === 0) return
+
+        saveProc.command = ["bash", "-c", commands.join(" && ")]
+        saveProc.running = true
+    }
+
+    function _luaString(value) {
+        return '"' + String(value ?? "").replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'
+    }
+
+    function _monitorToLua(m) {
+        if (m.disabled)
+            return `hl.monitor({ output = ${root._luaString(m.name)}, disabled = true })`
+        const fields = [
+            `output = ${root._luaString(m.name)}`,
+            `mode = ${root._luaString(m.currentMode)}`,
+            `position = ${root._luaString(`${m.x}x${m.y}`)}`,
+            `scale = ${m.scale}`
+        ]
+        if (m.transform && m.transform !== 0) fields.push(`transform = ${m.transform}`)
+        return `hl.monitor({ ${fields.join(", ")} })`
+    }
+
+    function applyMonitors(monitors) {
+        const lua = monitors.map(m => root._monitorToLua(m)).join("\n")
+        applyProc.command = ["hyprctl", "eval", lua]
+        applyProc.running = true
+    }
+
     function applyMonitor(m) {
         if (!m.name) return
-
-        const base = `${m.name},${m.currentMode},${m.x}x${m.y},${m.scale}`
-        applyProc.command = ["hyprctl", "keyword", "monitor",
-            m.disabled
-                ? `${m.name},disable`
-                : (m.transform && m.transform !== 0)
-                    ? `${base},transform,${m.transform}`
-                    : base]
-        applyProc.running = true
+        root.applyMonitors([m])
     }
 
     function applyAndSave(index) {

@@ -27,12 +27,20 @@ Singleton {
         monitorConfig.applyMonitor(monitor);
     }
 
+    function applyMonitors(monitors) {
+        monitorConfig.applyMonitors(monitors);
+    }
+
     function applyAndSave(index) {
         monitorConfig.applyAndSave(index);
     }
 
     function save(index) {
         monitorConfig.save(index);
+    }
+
+    function saveMany(indices) {
+        monitorConfig.saveMany(indices);
     }
 
     function saveHdr(index) {

@@ -97,13 +97,25 @@ Item {
     }
 
     function commitPosition(idx, newX, newY) {
-        const normalized = computeNormalized(monitorConfig.monitors, idx, newX, newY)
-        monitorConfig.monitors = normalized
+        const previous = monitorConfig.monitors
+        const normalized = computeNormalized(previous, idx, newX, newY)
         root.previewPositions = {}
+        const changed = []
         for (let i = 0; i < normalized.length; i++) {
-            monitorConfig.applyMonitor(normalized[i])
+            if (normalized[i].x !== previous[i].x || normalized[i].y !== previous[i].y) {
+                changed.push(i)
+                monitorConfig.updateMonitor(i, { x: normalized[i].x, y: normalized[i].y })
+            }
         }
-        monitorConfig.save()
+        if (monitorConfig.applyMonitors)
+            monitorConfig.applyMonitors(normalized)
+        else
+            for (let i = 0; i < normalized.length; i++) monitorConfig.applyMonitor(normalized[i])
+        if (changed.length === 0) return
+        if (monitorConfig.saveMany)
+            monitorConfig.saveMany(changed)
+        else
+            for (const i of changed) monitorConfig.save(i)
     }
 
     Rectangle {
