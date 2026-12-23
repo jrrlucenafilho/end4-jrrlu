@@ -231,6 +231,11 @@ QtObject {
             ]
         },
         {
+            page: Translation.tr("Bar"), title: Translation.tr("Screens"), icon: "monitor", when: "multimonitor", cards: [
+                { type: "screens", key: "bar:Screens", title: Translation.tr("Show bar on"), icon: "monitor", kw: "screens monitors show bar on displays outputs" }
+            ]
+        },
+        {
             page: Translation.tr("Bar"), title: Translation.tr("Bar layout"), icon: "view_week", cards: [
                 { type: "barlayout", key: "bar:Layout editor", title: Translation.tr("Bar layout"), icon: "view_week" }
             ]
