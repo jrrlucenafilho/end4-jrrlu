@@ -40,6 +40,8 @@ NestableObject {
     function updateMonitor(index, changes) {
         let m = root.monitors.slice()
         m[index] = Object.assign({}, m[index], changes)
+        if (changes.x !== undefined) m[index].configuredX = changes.x
+        if (changes.y !== undefined) m[index].configuredY = changes.y
         root.monitors = m
 
         let pending = Object.assign({}, root._pendingChanges)
@@ -220,6 +222,8 @@ NestableObject {
                         refreshRate:   m.refreshRate,
                         x:             m.x,
                         y:             m.y,
+                        configuredX:   null,
+                        configuredY:   null,
                         scale:         m.scale,
                         transform:     m.transform ?? 0,
                         disabled:      m.disabled,
@@ -285,6 +289,11 @@ NestableObject {
                             minLuminance:    d.min_luminance ?? null,
                             maxLuminance:    d.max_luminance ?? null,
                             maxAvgLuminance: d.max_avg_luminance ?? null,
+                        }
+                        const pos = String(d.position ?? "").match(/^(-?\d+)x(-?\d+)/)
+                        if (pos) {
+                            patch[name].configuredX = parseInt(pos[1])
+                            patch[name].configuredY = parseInt(pos[2])
                         }
                     }
                     root._mergeByName(patch)

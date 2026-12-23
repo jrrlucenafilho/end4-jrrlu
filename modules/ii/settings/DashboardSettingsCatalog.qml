@@ -95,7 +95,19 @@ QtObject {
         const changed = [];
         monitors.forEach((m, i) => {
             if (m === main || m.disabled) return;
-            DisplaysState.updateMonitor(i, { mirror: enabled ? main.name : "" });
+            const updates = { mirror: enabled ? main.name : "" };
+            if (!enabled) {
+                let x = Number.isFinite(m.configuredX) ? m.configuredX : null;
+                let y = Number.isFinite(m.configuredY) ? m.configuredY : null;
+                if (x === null || y === null) {
+                    const mainWidth = DisplaysState.logicalWidth ? DisplaysState.logicalWidth(main) : (main.width ?? 1920);
+                    x = (main.x ?? 0) + mainWidth;
+                    y = main.y ?? 0;
+                }
+                updates.x = x;
+                updates.y = y;
+            }
+            DisplaysState.updateMonitor(i, updates);
             changed.push(i);
         });
         if (changed.length === 0) return;
