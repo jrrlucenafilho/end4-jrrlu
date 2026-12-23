@@ -66,7 +66,7 @@ AbstractBackgroundWidget {
         : root.cardHeight
 
     property real materialSize: root.configEntry.materialSize ?? root.cardHeight
-    readonly property real materialControlScale: Math.max(0.7, root.materialSize / root.cardHeight)
+    readonly property real materialControlScale: Math.max(0.55, Math.sqrt(root.materialSize / root.cardHeight))
     property real widgetWidth: root.materialShape ? root.materialSize : root.baseWidgetWidth
     readonly property real widgetHeight: root.materialShape
         ? root.materialSize
