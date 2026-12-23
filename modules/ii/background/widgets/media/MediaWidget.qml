@@ -963,15 +963,6 @@ AbstractBackgroundWidget {
                     visible: root.displayedArtFilePath === ""
                 }
 
-                Rectangle {
-                    anchors.fill: parent
-                    gradient: Gradient {
-                        GradientStop { position: 0.0; color: "transparent" }
-                        GradientStop { position: 0.55; color: ColorUtils.transparentize("#000000", 0.85) }
-                        GradientStop { position: 1.0; color: ColorUtils.transparentize("#000000", 0.1) }
-                    }
-                }
-
             }
 
             RowLayout {
