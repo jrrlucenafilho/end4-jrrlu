@@ -668,7 +668,9 @@ QtObject {
         },
         {
             page: Translation.tr("Hyprland"), title: Translation.tr("Displays"), icon: "monitor", when: "hyprland", cards: [
-                { type: "displays", key: "hyprland:Displays", title: Translation.tr("Displays"), icon: "monitor", kw: "displays monitors monitor resolution refresh rate scale position rotate orientation hdr color management" }
+                { type: "displays", key: "hyprland:Displays", title: Translation.tr("Displays"), icon: "monitor", kw: "displays monitors monitor layout position drag" },
+                { type: "displaySettings", key: "hyprland:Display settings", title: Translation.tr("Display settings"), icon: "tune", kw: "displays monitor enabled resolution refresh rate scale position rotate orientation" },
+                { type: "displayHdr", key: "hyprland:Display HDR", title: Translation.tr("HDR & Color Management"), icon: "hdr_on", kw: "displays monitor hdr color management bit depth sdr luminance" }
             ]
         },
         {
