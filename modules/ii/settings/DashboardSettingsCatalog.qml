@@ -47,8 +47,9 @@ QtObject {
     function displayIsMirroring() {
         const main = displayMainMonitor();
         if (!main) return false;
+        const mainRefs = [main.name, String(main.id)]
         const others = Array.from(DisplaysState.monitors ?? []).filter(m => m !== main && !m.disabled);
-        return others.length > 0 && others.every(m => m.mirror === main.name);
+        return others.length > 0 && others.every(m => mainRefs.includes(m.mirror) || mainRefs.includes(String(m.mirror)));
     }
 
     function displaySetMirroring(enabled) {

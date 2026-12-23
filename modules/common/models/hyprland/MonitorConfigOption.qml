@@ -167,7 +167,7 @@ NestableObject {
             `scale = ${m.scale}`
         ]
         if (m.transform && m.transform !== 0) fields.push(`transform = ${m.transform}`)
-        if (m.mirror) fields.push(`mirror = ${root._luaString(m.mirror)}`)
+        fields.push(m.mirror ? `mirror = ${root._luaString(m.mirror)}` : 'mirror = "none"')
         return `hl.monitor({ ${fields.join(", ")} })`
     }
 
@@ -205,7 +205,14 @@ NestableObject {
         stdout: StdioCollector {
             onStreamFinished: {
                 try {
-                    root.monitors = JSON.parse(text).map(m => ({
+                    const raw = JSON.parse(text)
+                    const mirrorName = rawOf => {
+                        if (!rawOf || rawOf === "none") return ""
+                        const match = raw.find(other => String(other.id) === String(rawOf) || other.name === rawOf)
+                        return match ? match.name : String(rawOf)
+                    }
+                    root.monitors = raw.map(m => ({
+                        id:            m.id,
                         name:          m.name,
                         description:   m.description,
                         width:         m.width,
@@ -216,7 +223,7 @@ NestableObject {
                         scale:         m.scale,
                         transform:     m.transform ?? 0,
                         disabled:      m.disabled,
-                        mirror:        m.mirrorOf && m.mirrorOf !== "none" ? m.mirrorOf : "",
+                        mirror:        mirrorName(m.mirrorOf),
                         availableModes: m.availableModes,
                         currentMode:   `${m.width}x${m.height}@${m.refreshRate.toFixed(2)}Hz`,
                         cm:            m.colorManagementPreset ?? "auto",
